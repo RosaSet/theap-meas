@@ -774,9 +774,18 @@
         setTimeout(() => {
           coverEl.classList.add('opened');
           if (rootEl) rootEl.classList.remove('cover-locked');
-          container.scrollTop = 0;
           const overlay = container.closest('.guest-overlay');
-          if (overlay) overlay.scrollTop = 0;
+          if (overlay && overlay.classList.contains('native-scroll')) {
+            document.documentElement.style.overflow = '';
+            document.body.style.overflow = '';
+            window.scrollTo(0, 0);
+          } else {
+            container.scrollTop = 0;
+            if (overlay) overlay.scrollTop = 0;
+          }
+          setTimeout(() => {
+            coverEl.style.display = 'none';
+          }, 700);
         }, delayMs);
         if (data.musicEnabled && !isMusicPlaying) {
           startGentleMusic(data.customMusicUrl);
