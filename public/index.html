@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ធៀបមាស — Theap Meas | Luxury Digital Invitations</title>
+  <link rel="icon" type="image/jpeg" href="/images/logo-theap-meas.jpg" />
+  <link rel="apple-touch-icon" href="/images/logo-theap-meas.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Koulen&family=Moul&family=Moulpali&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css?v=17" />
+  <link rel="stylesheet" href="/css/templates.css?v=17" />
+</head>
+<body>
+  <!-- ================= TOP NAVIGATION ================= -->
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0">
+        <img class="brand-logo-img" src="/images/logo-theap-meas.jpg" alt="ធៀបមាស Theap Meas Logo" />
+        <div>
+          <span class="brand-title-km">ធៀបមាស</span>
+          <span class="brand-subtitle">Theap Meas • Digital Invitation</span>
+        </div>
+      </div>
+
+      <nav class="header-nav">
+        <button class="nav-btn active" data-view="gallery" id="navGalleryBtn">
+          <span>ឃ្លាំងគម្រូធៀបការ</span>
+        </button>
+        <button class="nav-btn" data-view="editor" id="navEditorBtn">
+          <span>កែសម្រួលធៀបការ</span>
+        </button>
+        <button class="nav-btn nav-btn-accent" id="navPreviewGuestBtn">
+          <span>👁 មើលជាភ្ញៀវ (Preview)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= VIEW 1: LUXURY HOMEPAGE & TEMPLATE GALLERY ================= -->
+  <main id="galleryView" class="view-section active">
+    <section class="hero-luxury">
+      <div class="hero-glow"></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge">✦ ធៀបមាស — វេទិកាធៀបការឌីជីថលលំដាប់ប្រណីត</div>
+          <h1 class="hero-title">
+            បង្កើតធៀបការឌីជីថលដ៏ប្រណីត<br />
+            <span class="gold-text">ទំនើប លឿន និងចងចាំមិនភ្លេច</span>
+          </h1>
+          <p class="hero-desc">
+            ជ្រើសរើសគម្រូធៀបការប្រណីតជាង ១០ ស្ទាយ៍ ជាមួយស្រោមសំបុត្រ 3D ទាំងបញ្ឈរ និងផ្ដេក បញ្ចូលរូបថត Pre-Wedding កម្មវិធី ២ ថ្ងៃភ្ជាប់ Icon ប្រពៃណីខ្មែរ QR ផែនទី Google Maps និងចងដៃ KHQR រួចផ្ញើជូនភ្ញៀវភ្លាមៗ។
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary btn-lg" id="heroStartBtn">✨ ជ្រើសរើសគម្រូធៀបការ</button>
+            <button class="btn-outline btn-lg" id="heroQuickPreviewBtn">👁 មើលគម្រូផ្ទាល់</button>
+          </div>
+          <div class="hero-trust-row">
+            <div class="trust-pill"><strong>12</strong> គម្រូប្រណីត</div>
+            <div class="trust-pill"><strong>4</strong> ស្ទាយ៍ស្រោមសំបុត្រ</div>
+            <div class="trust-pill"><strong>KH / EN</strong> ២ ភាសា</div>
+            <div class="trust-pill"><strong>RSVP + KHQR</strong> គ្រប់ជ្រុងជ្រោយ</div>
+          </div>
+        </div>
+
+        <div class="hero-showcase" aria-hidden="true">
+          <div class="hero-phone-card">
+            <div class="hero-phone-bg" style="background-image:url('/images/couple-portrait.jpg');"></div>
+            <div class="hero-phone-fade"></div>
+            <div class="hero-phone-inner">
+              <div class="hero-phone-kicker">✦ THE WEDDING CELEBRATION ✦</div>
+              <div class="hero-phone-names">សុខ សុវណ្ណារ៉ា<br /><span>&amp;</span><br />លីម ចន្ទ្រា</div>
+              <div class="hero-phone-guest">សូមគោរពអញ្ជើញ • ភ្ញៀវកិត្តិយស</div>
+              <div class="hero-phone-btn">💌 បើកធៀបការ</div>
+            </div>
+          </div>
+          <div class="hero-float-chip chip-1">📩 ស្រោមសំបុត្រ 3D បញ្ឈរ &amp; ផ្ដេក</div>
+          <div class="hero-float-chip chip-2">📍 QR ផែនទី Google Maps</div>
+          <div class="hero-float-chip chip-3">💳 ចងដៃឌីជីថល KHQR</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-STEP HOW IT WORKS -->
+    <section class="steps-strip">
+      <div class="steps-strip-inner">
+        <div class="step-pill-card">
+          <span class="step-num">01</span>
+          <div>
+            <strong>ជ្រើសរើសគម្រូ &amp; ស្រោមសំបុត្រ</strong>
+            <span>មាន ១២ គម្រូប្រណីត និង ៤ ស្ទាយ៍ស្រោមសំបុត្រ 3D</span>
+          </div>
+        </div>
+        <div class="step-pill-card">
+          <span class="step-num">02</span>
+          <div>
+            <strong>បំពេញព័ត៌មាន &amp; រូប Pre-Wedding</strong>
+            <span>កែឈ្មោះ កម្មវិធី ២ ថ្ងៃ ពណ៌ និងបង្ហោះរូបភាពងាយស្រួល</span>
+          </div>
+        </div>
+        <div class="step-pill-card">
+          <span class="step-num">03</span>
+          <div>
+            <strong>បង្កើត Link &amp; ផ្ញើតាម Telegram</strong>
+            <span>កំណត់ឈ្មោះ និងចំនួនភ្ញៀវផ្ទាល់ខ្លួនសម្រាប់ភ្ញៀវម្នាក់ៗ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="templatesAnchor">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">CURATED COLLECTION</span>
+          <h2 class="section-title">ឃ្លាំងគម្រូធៀបការឌីជីថល (Templates)</h2>
+          <p class="section-sub">ចុចលើគម្រូណាមួយដើម្បីមើលផ្ទាល់ ឬចូលកែសម្រួលតាមចិត្ត</p>
+        </div>
+        <div class="filter-tabs" id="categoryFilterTabs">
+          <button class="filter-tab active" data-category="all">ទាំងអស់ (12)</button>
+          <button class="filter-tab" data-category="khmer">ប្រពៃណីខ្មែរ</button>
+          <button class="filter-tab" data-category="luxury">ទំនើបប្រណីត</button>
+          <button class="filter-tab" data-category="floral">ផ្កា &amp; រ៉ូមែនទិក</button>
+          <button class="filter-tab" data-category="minimal">សាមញ្ញស្អាត</button>
+        </div>
+      </div>
+
+      <div class="template-grid" id="templateGrid"></div>
+    </section>
+
+    <section class="features-section">
+      <div class="section-header center">
+        <span class="section-eyebrow">WHY THEAP MEAS</span>
+        <h2 class="section-title">មុខងារពិសេសៗសម្រាប់ធៀបការសម័យថ្មី</h2>
+        <p class="section-sub">រចនាឡើងយ៉ាងយកចិត្តទុកដាក់សម្រាប់ទំនៀមទម្លាប់ខ្មែរ និងភាពងាយស្រួលរបស់ភ្ញៀវ</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📩</div>
+          <h3>ស្រោមសំបុត្រ 3D បញ្ឈរ &amp; ផ្ដេក</h3>
+          <p>មានស្រោមសំបុត្របញ្ឈរ ផ្ដេក ទ្វារវាំងននសូត្រ 3D និងត្រាមាស Monogram បង្ហាញឈ្មោះ និងចំនួនភ្ញៀវផ្ទាល់ខ្លួន។</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📸</div>
+          <h3>Pre-Wedding Gallery &amp; វីដេអូ</h3>
+          <p>បង្ហោះរូបថត Pre-Wedding ច្រើនសន្លឹក មាន Slideshow ស្វ័យប្រវត្តិ Lightbox ពង្រីករូប និងវីដេអូ Pre-Wedding។</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🪷</div>
+          <h3>កម្មវិធី ២ ថ្ងៃ ភ្ជាប់ Icon ប្រពៃណី</h3>
+          <p>បែងចែកច្បាស់រវាង <strong>ថ្ងៃចូលរោង</strong> និង <strong>ថ្ងៃការ</strong> ភ្ជាប់ដោយ Icon ប្រពៃណីខ្មែរចំនួន ១២ ប្រភេទ។</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📍</div>
+          <h3>ផែនទី Google Maps &amp; QR ទីតាំង</h3>
+          <p>បង្កើត QR Code ទីតាំងស្វ័យប្រវត្តិ រាប់ថយក្រោយថ្ងៃមង្គល និងប៊ូតុងរក្សាទុកក្នុងប្រតិទិនទូរស័ព្ទ (.ics)។</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <h3>ចងដៃឌីជីថល (KHQR) &amp; Dress Code</h3>
+          <p>បង្ហោះរូប KHQR ធនាគារ (ABA / ACLEDA) ប៊ូតុងចម្លងលេខគណនី និងបង្ហាញពណ៌សម្លៀកបំពាក់ភ្ញៀវ។</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔗</div>
+          <h3>ចែករំលែក Link &amp; គ្រប់គ្រង RSVP</h3>
+          <p>បង្កើត Link ភ្ញៀវម្តងច្រើននាក់ កំណត់ចំនួនភ្ញៀវអញ្ជើញ ផ្ញើតាម Telegram និងទាញយកបញ្ជី RSVP ជា Excel។</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="luxury-footer">
+      <div class="luxury-footer-inner">
+        <div class="footer-brand-row">
+          <img class="footer-logo-img" src="/images/logo-theap-meas.jpg" alt="ធៀបមាស Logo" />
+          <div>
+            <div class="footer-brand-km">ធៀបមាស — Theap Meas</div>
+            <p class="footer-tagline">វេទិកាបង្កើតធៀបការឌីជីថល ពិធីភ្ជាប់ពាក្យ ឡើងគេហដ្ឋានថ្មី និងខួបកំណើតដ៏ប្រណីត។</p>
+          </div>
+        </div>
+        <button class="btn-primary" id="footerStartBtn">✨ ចាប់ផ្តើមបង្កើតធៀបការឥឡូវនេះ</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ================= VIEW 2: STUDIO EDITOR ================= -->
+  <main id="editorView" class="view-section">
+    <div class="studio-layout">
+      <!-- Left Panel: Controls -->
+      <aside class="editor-sidebar">
+        <div class="editor-top-bar">
+          <button class="btn-ghost btn-sm" id="backToGalleryBtn">← គម្រូ</button>
+          <div class="editor-actions-mini">
+            <button class="btn-ghost btn-sm" id="resetSampleBtn" title="ស្តារទិន្នន័យគម្រូដើម">↺ គម្រូដើម</button>
+            <button class="btn-primary btn-sm" id="openShareModalBtn">🔗 រក្សាទុក &amp; ចែករំលែក</button>
+          </div>
+        </div>
+
+        <div class="editor-tabs" id="editorTabs">
+          <button class="editor-tab active" data-tab="couple">👫 គូស្វាមីភរិយា</button>
+          <button class="editor-tab" data-tab="event">📅 ថ្ងៃ &amp; ទីតាំង</button>
+          <button class="editor-tab" data-tab="schedule">🪷 កម្មវិធី ២ ថ្ងៃ</button>
+          <button class="editor-tab" data-tab="media">📸 Pre-Wedding &amp; BG</button>
+          <button class="editor-tab" data-tab="gift">💳 KHQR</button>
+          <button class="editor-tab" data-tab="style">🎨 គម្រូ &amp; ស្រោមសំបុត្រ</button>
+        </div>
+
+        <div class="editor-form-scroll">
+          <!-- TAB: COUPLE -->
+          <div class="tab-panel active" data-panel="couple">
+            <div class="form-divider" style="margin-top:0;">ប្រភេទកម្មវិធី (1-Click Event Preset)</div>
+            <div class="event-preset-row" id="eventPresetRow">
+              <button type="button" class="btn-outline btn-sm js-event-preset" data-preset="wedding">💍 មង្គលការ</button>
+              <button type="button" class="btn-outline btn-sm js-event-preset" data-preset="engagement">💐 ភ្ជាប់ពាក្យ</button>
+              <button type="button" class="btn-outline btn-sm js-event-preset" data-preset="housewarming">🏠 ឡើងផ្ទះថ្មី</button>
+              <button type="button" class="btn-outline btn-sm js-event-preset" data-preset="birthday">🎂 ខួបកំណើត</button>
+            </div>
+
+            <div class="form-group">
+              <label>ចំណងជើងលើធៀបការ</label>
+              <input type="text" id="inpTitleKm" placeholder="សិរីមង្គលអាពាហ៍ពិពាហ៍" />
+            </div>
+            <div class="form-group">
+              <label>ចំណងជើងភាសាអង់គ្លេស</label>
+              <input type="text" id="inpTitleEn" placeholder="The Wedding Celebration" />
+            </div>
+
+            <div class="form-divider">កូនកំលោះ (Groom)</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>ឈ្មោះកូនកំលោះ (ខ្មែរ)</label>
+                <input type="text" id="inpGroomKm" />
+              </div>
+              <div class="form-group">
+                <label>ឈ្មោះកូនកំលោះ (EN)</label>
+                <input type="text" id="inpGroomEn" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>មាតាបិតាខាងប្រុស</label>
+              <input type="text" id="inpGroomParents" />
+            </div>
+
+            <div class="form-divider">កូនក្រមុំ (Bride)</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>ឈ្មោះកូនក្រមុំ (ខ្មែរ)</label>
+                <input type="text" id="inpBrideKm" />
+              </div>
+              <div class="form-group">
+                <label>ឈ្មោះកូនក្រមុំ (EN)</label>
+                <input type="text" id="inpBrideEn" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>មាតាបិតាខាងស្រី</label>
+              <input type="text" id="inpBrideParents" />
+            </div>
+
+            <div class="form-divider">ឈ្មោះភ្ញៀវកិត្តិយស (សាកល្បង)</div>
+            <div class="form-group">
+              <label>គោរពអញ្ជើញ</label>
+              <input type="text" id="inpGuestName" />
+            </div>
+            <div class="form-group">
+              <label>សេចក្តីអញ្ជើញ</label>
+              <textarea id="inpInvitationText" rows="3"></textarea>
+            </div>
+          </div>
+
+          <!-- TAB: EVENT -->
+          <div class="tab-panel" data-panel="event">
+            <div class="form-row">
+              <div class="form-group">
+                <label>កាលបរិច្ឆេទថ្ងៃការ (Countdown)</label>
+                <input type="date" id="inpWeddingDate" />
+              </div>
+              <div class="form-group">
+                <label>ម៉ោងចាប់ផ្តើម</label>
+                <input type="time" id="inpWeddingTime" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>កាលបរិច្ឆេទសរសេរជាអក្សរខ្មែរ (បង្ហាញលើគម្រប)</label>
+              <input type="text" id="inpDateDisplayKm" />
+            </div>
+            <div class="form-group">
+              <label>ឈ្មោះទីតាំងប្រារព្ធពិធី</label>
+              <input type="text" id="inpVenueName" />
+            </div>
+            <div class="form-group">
+              <label>អាសយដ្ឋានលម្អិត</label>
+              <textarea id="inpVenueAddress" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label>តំណភ្ជាប់ Google Maps (URL)</label>
+              <input type="url" id="inpMapUrl" />
+            </div>
+            <div class="form-group toggle-row">
+              <label for="chkMapQrEnabled">បង្ហាញ QR Code ទីតាំង (Google Maps) លើធៀបការ</label>
+              <input type="checkbox" id="chkMapQrEnabled" checked />
+            </div>
+            <div class="invite-qr-preview-box" id="editorMapQrBox">
+              <img id="editorMapQrImg" src="" alt="Location QR Code" />
+              <div>
+                <strong>📍 QR Code ទីតាំងកម្មវិធី</strong>
+                <p class="helper-text" style="margin:4px 0 8px;">បង្កើតស្វ័យប្រវត្តិពី Link Google Maps សម្រាប់ភ្ញៀវស្កេនទៅទីតាំងផ្ទាល់។</p>
+                <a class="btn-outline btn-sm" id="downloadMapQrBtn" href="#" target="_blank" rel="noopener noreferrer" download="location-qr.png" style="text-decoration:none;">📥 បើក / Save QR ទីតាំង</a>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>លេខទូរស័ព្ទទំនាក់ទំនង</label>
+              <input type="text" id="inpContactPhone" />
+            </div>
+
+            <div class="form-divider">ពណ៌សម្លៀកបំពាក់ភ្ញៀវ (Dress Code)</div>
+            <div class="form-group toggle-row">
+              <label for="chkDressCodeEnabled">បង្ហាញពណ៌សម្លៀកបំពាក់ណែនាំ (Dress Code)</label>
+              <input type="checkbox" id="chkDressCodeEnabled" checked />
+            </div>
+            <div class="form-group">
+              <label>សារណែនាំសម្លៀកបំពាក់</label>
+              <input type="text" id="inpDressCodeNote" placeholder="សូមអញ្ជើញភ្ញៀវកិត្តិយសស្លៀកពាក់តាមពណ៌ណែនាំ" />
+            </div>
+            <div class="dress-picker-row">
+              <input type="color" id="inpDressColor0" class="color-input-box" value="#d4a64a" />
+              <input type="color" id="inpDressColor1" class="color-input-box" value="#f3ccd5" />
+              <input type="color" id="inpDressColor2" class="color-input-box" value="#f7f2e7" />
+              <input type="color" id="inpDressColor3" class="color-input-box" value="#154d3c" />
+            </div>
+          </div>
+
+          <!-- TAB: 2-DAY CEREMONY SCHEDULE WITH ICONS -->
+          <div class="tab-panel" data-panel="schedule">
+            <div class="day-switch-pills">
+              <button type="button" class="day-pill active" data-day="day1" id="tabDay1Btn">
+                🏮 ថ្ងៃចូលរោង (<span id="day1CountBadge">3</span>)
+              </button>
+              <button type="button" class="day-pill" data-day="day2" id="tabDay2Btn">
+                💍 ថ្ងៃការ (<span id="day2CountBadge">5</span>)
+              </button>
+            </div>
+
+            <!-- DAY 1 EDITOR -->
+            <div class="day-editor-block active" id="day1EditorBlock">
+              <div class="form-group">
+                <label>ចំណងជើងថ្ងៃទី ១</label>
+                <input type="text" id="inpDay1Title" placeholder="ថ្ងៃទី ១ ៖ ថ្ងៃចូលរោង" />
+              </div>
+              <div class="form-group">
+                <label>កាលបរិច្ឆេទថ្ងៃចូលរោង</label>
+                <input type="text" id="inpDay1Date" placeholder="ថ្ងៃសៅរ៍ ទី១៩ ខែធ្នូ ឆ្នាំ២០២៦" />
+              </div>
+              <div id="day1ScheduleList" class="schedule-editor-list"></div>
+              <button type="button" class="btn-outline btn-full" id="addDay1ItemBtn">+ បន្ថែមកម្មវិធីថ្ងៃចូលរោង</button>
+            </div>
+
+            <!-- DAY 2 EDITOR -->
+            <div class="day-editor-block" id="day2EditorBlock">
+              <div class="form-group">
+                <label>ចំណងជើងថ្ងៃទី ២</label>
+                <input type="text" id="inpDay2Title" placeholder="ថ្ងៃទី ២ ៖ ថ្ងៃសិរីមង្គល (ថ្ងៃការ)" />
+              </div>
+              <div class="form-group">
+                <label>កាលបរិច្ឆេទថ្ងៃការ</label>
+                <input type="text" id="inpDay2Date" placeholder="ថ្ងៃអាទិត្យ ទី២០ ខែធ្នូ ឆ្នាំ២០២៦" />
+              </div>
+              <div id="day2ScheduleList" class="schedule-editor-list"></div>
+              <button type="button" class="btn-outline btn-full" id="addDay2ItemBtn">+ បន្ថែមកម្មវិធីថ្ងៃការ</button>
+            </div>
+          </div>
+
+          <!-- TAB: PRE-WEDDING PHOTOS & ANIMATED BACKGROUND -->
+          <div class="tab-panel" data-panel="media">
+            <div class="form-divider" style="margin-top:0;">រូបភាពផ្ទៃខាងក្រោយមានចលនា (Animated Background)</div>
+            <div class="bg-preset-grid" id="bgPresetGrid"></div>
+            <div class="form-group">
+              <label>ឬ Upload រូបភាពផ្ទៃខាងក្រោយផ្ទាល់ខ្លួន</label>
+              <label class="dropzone-label" for="inpBgPhotoFile">
+                <span class="dropzone-icon">🌄</span>
+                <span>ចុចដើម្បីជ្រើសរើសរូបភាពផ្ទៃខាងក្រោយ</span>
+                <input type="file" id="inpBgPhotoFile" accept="image/*" hidden />
+              </label>
+            </div>
+
+            <div class="form-divider">រូបភាពគូស្វាមីភរិយា (Cover Photo)</div>
+            <div class="form-group">
+              <label class="dropzone-label" for="inpCoverPhotoFile">
+                <span class="dropzone-icon">💑</span>
+                <span>ចុចដើម្បី Upload រូបភាពគូស្វាមីភរិយា</span>
+                <input type="file" id="inpCoverPhotoFile" accept="image/*" hidden />
+              </label>
+              <button type="button" class="btn-ghost btn-sm" id="clearCoverPhotoBtn" style="margin-top:6px;">↺ ប្រើរូបគម្រូដើម</button>
+            </div>
+
+            <div class="form-divider">កម្រងរូបថត Pre-Wedding (Upload ច្រើនសន្លឹក)</div>
+            <div class="form-group">
+              <label class="dropzone-label prewedding-dropzone" id="preWeddingDropzone" for="inpGalleryFiles">
+                <span class="dropzone-icon">📸</span>
+                <strong>អូសទម្លាក់ ឬចុចដើម្បី Upload រូបថត Pre-Wedding</strong>
+                <span class="helper-text" style="margin:2px 0 0;">គាំទ្រ JPG, PNG, WEBP (រហូតដល់ ១២ សន្លឹក)</span>
+                <input type="file" id="inpGalleryFiles" accept="image/*" multiple hidden />
+              </label>
+              <div id="galleryUploadStatus" class="helper-text"></div>
+              <div id="galleryThumbsEditor" class="thumbs-grid"></div>
+            </div>
+
+            <div class="form-divider">វីដេអូ Pre-Wedding &amp; ភ្លេងកំដរ MP3</div>
+            <div class="form-group">
+              <label>តំណភ្ជាប់វីដេអូ Pre-Wedding (YouTube ឬ MP4 URL)</label>
+              <input type="url" id="inpVideoUrl" placeholder="https://www.youtube.com/watch?v=..." />
+            </div>
+            <div class="form-group">
+              <label>Upload ភ្លេងកំដរផ្ទាល់ខ្លួន (MP3 / WAV)</label>
+              <label class="dropzone-label" for="inpMusicFile">
+                <span class="dropzone-icon">🎵</span>
+                <span id="musicUploadLabel">ចុចដើម្បី Upload បទចម្រៀង MP3 ផ្ទាល់ខ្លួន</span>
+                <input type="file" id="inpMusicFile" accept="audio/*" hidden />
+              </label>
+              <button type="button" class="btn-ghost btn-sm" id="clearMusicBtn" style="margin-top:4px;">↺ ប្រើភ្លេងកំដរដើម</button>
+            </div>
+
+            <div class="form-divider">រឿងរ៉ាវស្នេហា (Our Love Story)</div>
+            <div class="form-group toggle-row">
+              <label for="chkLoveStoryEnabled">បង្ហាញផ្នែក «រឿងរ៉ាវស្នេហារបស់យើង»</label>
+              <input type="checkbox" id="chkLoveStoryEnabled" checked />
+            </div>
+            <div id="loveStoryEditorList" class="schedule-editor-list"></div>
+            <button type="button" class="btn-outline btn-full" id="addStoryItemBtn">+ បន្ថែមរឿងរ៉ាវស្នេហា</button>
+
+            <div class="form-divider">ចលនា &amp; តន្ត្រី</div>
+            <div class="form-group toggle-row">
+              <label for="chkBgMotionEnabled">ចលនារូបភាពផ្ទៃខាងក្រោយ (Ken Burns Motion)</label>
+              <input type="checkbox" id="chkBgMotionEnabled" checked />
+            </div>
+            <div class="form-group toggle-row">
+              <label for="chkPetalsEnabled">ចលនាផ្កា និងពន្លឺមាសជ្រុះ</label>
+              <input type="checkbox" id="chkPetalsEnabled" checked />
+            </div>
+            <div class="form-group toggle-row">
+              <label for="chkSlideshowEnabled">បង្ហាញ Pre-Wedding ជា Slideshow ស្វ័យប្រវត្តិ</label>
+              <input type="checkbox" id="chkSlideshowEnabled" checked />
+            </div>
+            <div class="form-group toggle-row">
+              <label for="chkMusicEnabled">បើកប៊ូតុងភ្លេងកំដររ៉ូមែនទិក</label>
+              <input type="checkbox" id="chkMusicEnabled" checked />
+            </div>
+            <div class="form-group toggle-row">
+              <label for="chkCoverEnabled">បង្ហាញផ្ទាំងបើកធៀបការ (Envelope Cover)</label>
+              <input type="checkbox" id="chkCoverEnabled" checked />
+            </div>
+          </div>
+
+          <!-- TAB: GIFT / KHQR -->
+          <div class="tab-panel" data-panel="gift">
+            <div class="form-group toggle-row">
+              <label for="chkGiftEnabled">បង្ហាញផ្នែកចងដៃឌីជីថល (KHQR)</label>
+              <input type="checkbox" id="chkGiftEnabled" checked />
+            </div>
+            <div class="form-group">
+              <label>ឈ្មោះធនាគារ</label>
+              <input type="text" id="inpBankName" />
+            </div>
+            <div class="form-group">
+              <label>ឈ្មោះគណនី</label>
+              <input type="text" id="inpAccountName" />
+            </div>
+            <div class="form-group">
+              <label>លេខគណនី</label>
+              <input type="text" id="inpAccountNumber" />
+            </div>
+            <div class="form-group">
+              <label>បង្ហោះរូបភាព QR Code ផ្ទាល់ខ្លួន</label>
+              <label class="dropzone-label" for="inpQrFile">
+                <span class="dropzone-icon">💳</span>
+                <span>ចុចដើម្បី Upload រូប KHQR</span>
+                <input type="file" id="inpQrFile" accept="image/*" hidden />
+              </label>
+            </div>
+          </div>
+
+          <!-- TAB: STYLE / ENVELOPE / CUSTOM COLORS -->
+          <div class="tab-panel" data-panel="style">
+            <div class="form-divider" style="margin-top:0;">ស្ទាយ៍ស្រោមសំបុត្របើកធៀបការ (Envelope Style)</div>
+            <div class="envelope-style-grid" id="envelopeStyleGrid">
+              <button type="button" class="env-style-btn" data-env="envelope-horizontal">
+                <span class="env-style-icon">✉️</span>
+                <strong>ស្រោមសំបុត្រផ្ដេក</strong>
+                <span>Horizontal Wax Seal</span>
+              </button>
+              <button type="button" class="env-style-btn" data-env="envelope-vertical">
+                <span class="env-style-icon">📩</span>
+                <strong>ស្រោមសំបុត្របញ្ឈរ</strong>
+                <span>Vertical Silk Ribbon</span>
+              </button>
+              <button type="button" class="env-style-btn" data-env="gate-curtain">
+                <span class="env-style-icon">🏛️</span>
+                <strong>ទ្វារវាំងននសូត្រ 3D</strong>
+                <span>Royal Double Gate</span>
+              </button>
+              <button type="button" class="env-style-btn" data-env="cinema-poster">
+                <span class="env-style-icon">🎞️</span>
+                <strong>រូបភាពពេញអេក្រង់</strong>
+                <span>Full-Bleed Cinema</span>
+              </button>
+            </div>
+
+            <div class="form-divider">ពុម្ពអក្សរខ្មែរ &amp; ចលនាពិសេស (Font &amp; Particles)</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>ពុម្ពអក្សរខ្មែរចំណងជើង (Khmer Font)</label>
+                <select id="selKhmerFont">
+                  <option value="'Moul', serif">Moul (ប្រពៃណីរាជវង្ស)</option>
+                  <option value="'Moulpali', serif">Moulpali (ទន់ភ្លន់ប្រណីត)</option>
+                  <option value="'Koulen', sans-serif">Koulen (ទំនើបលេចធ្លោ)</option>
+                  <option value="'Kantumruy Pro', sans-serif">Kantumruy Pro (សាមញ្ញស្អាត)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>ចលនាជ្រុះពិសេស (Particles)</label>
+                <select id="selParticleType">
+                  <option value="auto">✨ តាមគម្រូធៀបការ</option>
+                  <option value="gold">✦ ពន្លឺមាសអណ្ដែត</option>
+                  <option value="sakura">🌸 ត្របកផ្កាសាគូរ៉ា</option>
+                  <option value="hearts">♥ បេះដូងរ៉ូមែនទិក</option>
+                  <option value="lantern">✿ ផ្កាភ្ញីមាស</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-divider">ពណ៌ផ្ទៃខាងក្រោយផ្ទាល់ខ្លួន (Color &amp; Gradient Presets)</div>
+            <div class="color-swatch-row" id="colorSwatchRow"></div>
+            <div class="gradient-preset-grid" id="gradientPresetGrid"></div>
+            <div class="form-group toggle-row" style="margin-top:10px;">
+              <label for="chkBgGradientEnabled">លាយ ២ ពណ៌បែបប្រណីត (Gradient Background)</label>
+              <input type="checkbox" id="chkBgGradientEnabled" />
+            </div>
+            <div class="form-row" style="margin-top:8px;">
+              <div class="form-group">
+                <label>ពណ៌ទី ១ (BG Color 1)</label>
+                <input type="color" id="inpCustomBgColor" class="color-input-box" value="#faf2e4" />
+              </div>
+              <div class="form-group">
+                <label>ពណ៌ទី ២ (Gradient Color 2)</label>
+                <input type="color" id="inpCustomBgColor2" class="color-input-box" value="#f3d9b1" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>ពណ៌មាស/លម្អ (Accent)</label>
+                <input type="color" id="inpCustomAccentColor" class="color-input-box" value="#c99738" />
+              </div>
+              <div class="form-group">
+                <label>ផ្ទៃ Pattern ប្រណីត (Texture)</label>
+                <select id="selBgPattern">
+                  <option value="none">គ្មាន Pattern</option>
+                  <option value="khmer-lattice">✦ ក្បាច់ខ្មែរស្រាលៗ (Khmer)</option>
+                  <option value="marble">🏛 ថ្មម៉ាបប្រណីត (Marble)</option>
+                  <option value="silk">🎀 ក្រដាសសូត្រ (Silk)</option>
+                  <option value="stars">✨ ពន្លឺដួងតារា (Stars)</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn-ghost btn-sm" id="resetColorsBtn">↺ ស្តារពណ៌ដើមរបស់គម្រូ</button>
+
+            <div class="form-divider">ជ្រើសរើសគម្រូធៀបការ (12 Templates)</div>
+            <p class="helper-text">ប្តូរគម្រូធៀបការភ្លាមៗដោយមិនបាត់បង់ទិន្នន័យ និងរូបភាពរបស់អ្នក</p>
+            <div id="miniTemplateSwitcher" class="mini-template-grid"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Panel: Live Preview -->
+      <section class="editor-preview-pane">
+        <div class="preview-toolbar">
+          <div class="device-switcher">
+            <button class="device-btn active" data-device="mobile" id="btnDeviceMobile">📱 ទូរស័ព្ទ</button>
+            <button class="device-btn" data-device="desktop" id="btnDeviceDesktop">💻 កុំព្យូទ័រ</button>
+          </div>
+          <div class="preview-toolbar-right">
+            <button class="btn-outline btn-sm" id="btnReplayCover">💌 សាកល្បងបើកធៀប</button>
+            <button class="btn-primary btn-sm" id="btnFullScreenPreview">⛶ មើលពេញអេក្រង់</button>
+          </div>
+        </div>
+
+        <div class="preview-stage" id="previewStage">
+          <div class="device-frame mobile" id="deviceFrame">
+            <div class="device-notch"></div>
+            <div class="device-screen" id="livePreviewMount"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= VIEW 3: FULLSCREEN GUEST INVITATION ================= -->
+  <div id="guestViewOverlay" class="guest-overlay hidden">
+    <div class="guest-floating-bar" id="guestFloatingBar">
+      <button class="float-pill" id="exitGuestViewBtn">← ត្រឡប់ទៅកែសម្រួល</button>
+      <button class="float-pill" id="printInviteBtn">🖨 បោះពុម្ព / PDF</button>
+    </div>
+    <div id="guestViewMount" class="guest-view-mount"></div>
+  </div>
+
+  <!-- ================= PRE-WEDDING LIGHTBOX ================= -->
+  <div id="photoLightbox" class="lightbox-backdrop hidden">
+    <button class="lightbox-close" id="lightboxCloseBtn">✕</button>
+    <button class="lightbox-nav prev" id="lightboxPrevBtn">‹</button>
+    <img id="lightboxImg" src="" alt="Pre-Wedding Photo" />
+    <button class="lightbox-nav next" id="lightboxNextBtn">›</button>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+  </div>
+
+  <!-- ================= SHARE LINK, BULK GUESTS & RSVP MODAL ================= -->
+  <div id="shareModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h3>🔗 ចែករំលែក Link • បញ្ជីភ្ញៀវ &amp; RSVP</h3>
+        <button class="modal-close" id="closeShareModalBtn">✕</button>
+      </div>
+      <div class="modal-tabs" id="shareModalTabs">
+        <button type="button" class="modal-tab active" data-mtab="single">🔗 Link ភ្ញៀវម្នាក់</button>
+        <button type="button" class="modal-tab" data-mtab="bulk">👥 បង្កើត Link ច្រើននាក់</button>
+        <button type="button" class="modal-tab" data-mtab="rsvp">📊 ស្ថិតិភ្ញៀវ RSVP</button>
+      </div>
+      <div class="modal-body">
+        <!-- TAB 1: SINGLE GUEST -->
+        <div class="modal-panel active" data-mpanel="single">
+          <div class="form-row">
+            <div class="form-group">
+              <label>ឈ្មោះភ្ញៀវកិត្តិយស</label>
+              <input type="text" id="shareGuestNameInput" placeholder="ឧ. លោក សុខ វិបុល និងភរិយា" />
+            </div>
+            <div class="form-group">
+              <label>កំណត់ចំនួនអញ្ជើញ (Seats)</label>
+              <select id="shareGuestSeatsInput">
+                <option value="0">មិនកំណត់ចំនួន</option>
+                <option value="1">១ នាក់ (1 Guest)</option>
+                <option value="2" selected>២ នាក់ (2 Guests)</option>
+                <option value="3">៣ នាក់ (3 Guests)</option>
+                <option value="4">៤ នាក់ (4 Guests)</option>
+                <option value="5">៥ នាក់ (5 Guests)</option>
+                <option value="6">៦ នាក់ (6 Guests)</option>
+                <option value="10">១ តុ (10 Guests)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>តំណភ្ជាប់ធៀបការ (Shareable Link)</label>
+            <div class="copy-row">
+              <input type="text" id="shareLinkOutput" readonly />
+              <button class="btn-primary" id="copyShareLinkBtn">ចម្លង Link</button>
+            </div>
+          </div>
+          <div class="invite-qr-preview-box">
+            <img id="shareQrImg" src="" alt="Invitation QR Code" />
+            <div>
+              <strong>QR Code ធៀបការឌីជីថល</strong>
+              <p class="helper-text" style="margin:4px 0 8px;">ភ្ញៀវអាចស្កេន QR នេះដើម្បីបើកធៀបការ និងផែនទីភ្លាមៗ (ឬបោះពុម្ពលើធៀបក្រដាស)។</p>
+              <a class="btn-outline btn-sm" id="downloadShareQrBtn" href="#" target="_blank" rel="noopener noreferrer" download="invitation-qr.png" style="text-decoration:none;">📥 បើក / Save រូប QR Code</a>
+            </div>
+          </div>
+
+          <p class="helper-text" id="shareSaveStatus">
+            💡 ធៀបការ រូបថត Pre-Wedding និងកម្មវិធីទាំងអស់ត្រូវបានរក្សាទុកដោយស្វ័យប្រវត្តិ!
+          </p>
+          <div class="share-quick-actions" style="gap:8px;">
+            <a class="btn-outline" id="sendSingleTelegramBtn" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">✈️ ផ្ញើតាម Telegram</a>
+            <button class="btn-primary" id="openGeneratedLinkBtn">👁 បើកសាកល្បង Link</button>
+          </div>
+        </div>
+
+        <!-- TAB 2: BULK GUEST LINKS -->
+        <div class="modal-panel" data-mpanel="bulk">
+          <div class="form-group">
+            <label>បញ្ចូលបញ្ជីឈ្មោះភ្ញៀវ (១ បន្ទាត់ = ១ នាក់ • អាចដាក់ <code>| ចំនួន</code> ខាងក្រោយ)</label>
+            <textarea id="bulkGuestTextarea" rows="4" placeholder="លោក សុខ វិបុល និងភរិយា | 2&#10;កញ្ញា ចាន់ ស្រីនាង | 1&#10;គ្រួសារ ឯកឧត្តម លី ដារ៉ា | 4"></textarea>
+          </div>
+          <div class="form-row" style="align-items:end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>ចំនួនលំនាំដើម (បើមិនបានសរសេរ <code>|</code>)</label>
+              <select id="bulkDefaultSeats">
+                <option value="0">មិនកំណត់</option>
+                <option value="1">១ នាក់</option>
+                <option value="2" selected>២ នាក់</option>
+                <option value="4">៤ នាក់</option>
+              </select>
+            </div>
+            <button type="button" class="btn-primary btn-sm" id="generateBulkLinksBtn" style="height:39px;">✨ បង្កើត Link ទាំងអស់</button>
+          </div>
+          <div id="bulkLinksList" class="bulk-links-list"></div>
+        </div>
+
+        <!-- TAB 3: RSVP DASHBOARD -->
+        <div class="modal-panel" data-mpanel="rsvp">
+          <div class="rsvp-stats-grid" id="rsvpStatsGrid"></div>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+            <button type="button" class="btn-outline btn-sm" id="exportRsvpCsvBtn">📥 Export ជា Excel (CSV)</button>
+          </div>
+          <div id="rsvpAdminList" class="bulk-links-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastNotification" class="toast hidden"></div>
+
+  <script src="/js/templates-data.js?v=18"></script>
+  <script src="/js/renderer.js?v=18"></script>
+  <script src="/js/app.js?v=18"></script>
+</body>
+</html>
