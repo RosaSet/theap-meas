@@ -1017,8 +1017,22 @@ button, input, textarea, select { font-family: inherit; }
 .device-frame.desktop .device-notch { display: none; }
 .device-frame.desktop .device-screen { width: 100%; height: 100%; }
 
-/* ================= GUEST OVERLAY ================= */
-.guest-overlay { position: fixed; inset: 0; z-index: 500; background: #100d0b; overflow-y: auto; }
+/* ================= GUEST OVERLAY (BUTTER-SMOOTH NATIVE SCROLL) ================= */
+.guest-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: #100d0b;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+.guest-overlay.native-scroll {
+  position: relative;
+  inset: auto;
+  min-height: 100vh;
+  overflow: visible;
+}
 .guest-floating-bar { position: fixed; top: 14px; left: 14px; z-index: 600; display: flex; gap: 8px; }
 .float-pill {
   border: 1px solid rgba(255, 255, 255, 0.25);

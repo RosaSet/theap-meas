@@ -125,12 +125,20 @@
   function openGuestOverlay(customData, isSharedLinkMode = false) {
     const dataToRender = customData || state;
     guestViewOverlay.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
 
     if (isSharedLinkMode) {
+      // Use native document scrolling on shared links so mobile/desktop scroll is 100% smooth!
+      guestViewOverlay.classList.add('native-scroll');
+      const header = document.getElementById('appHeader');
+      if (header) header.classList.add('hidden');
+      galleryView.classList.remove('active');
+      editorView.classList.remove('active');
+      document.body.style.overflow = '';
       guestFloatingBar.classList.add('hidden');
       guestFloatingBar.innerHTML = '';
     } else {
+      guestViewOverlay.classList.remove('native-scroll');
+      document.body.style.overflow = 'hidden';
       guestFloatingBar.classList.remove('hidden');
     }
 
@@ -764,13 +772,38 @@
     return `${base}/?guest=${encodeURIComponent(clean)}${seatsQuery}`;
   }
 
-  function updateShareLinkDisplay() {
+  async function createShortGuestUrl(guestName, seats = 0) {
+    const clean = (guestName || state.guestName || 'ភ្ញៀវកិត្តិយស').trim();
+    const s = Number(seats || 0);
+    const base = shareOrigin || window.location.origin;
+    if (state.id) {
+      try {
+        const res = await fetch('/api/shortlinks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ inviteId: state.id, guestName: clean, seats: s })
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json.shortPath) return `${base}${json.shortPath}`;
+        }
+      } catch (e) {}
+    }
+    return buildGuestUrl(clean, s);
+  }
+
+  let shareLinkSeq = 0;
+  async function updateShareLinkDisplay() {
+    const mySeq = ++shareLinkSeq;
     const guestInput = document.getElementById('shareGuestNameInput');
     const seatsInput = document.getElementById('shareGuestSeatsInput');
     const output = document.getElementById('shareLinkOutput');
     const guestName = guestInput.value.trim() || state.guestName;
     const seats = seatsInput ? Number(seatsInput.value || 0) : 0;
-    const url = buildGuestUrl(guestName, seats);
+
+    const url = await createShortGuestUrl(guestName, seats);
+    if (mySeq !== shareLinkSeq) return; // ignore stale async response
+
     output.value = url;
     const tgBtn = document.getElementById('sendSingleTelegramBtn');
     if (tgBtn) {
@@ -819,6 +852,26 @@
   }
 
   async function checkIncomingSharedLink() {
+    // 1. Short link: /i/<code>
+    const shortMatch = window.location.pathname.match(/^\/i\/([a-zA-Z0-9_-]+)/);
+    if (shortMatch) {
+      const code = shortMatch[1];
+      try {
+        const res = await fetch(`/api/shortlinks/${encodeURIComponent(code)}`);
+        if (!res.ok) return false;
+        const json = await res.json();
+        if (json.invitation) {
+          const inv = Object.assign(cloneDefault(), json.invitation);
+          if (json.guestName) inv.guestName = json.guestName;
+          if (json.seats) inv.invitedSeats = Number(json.seats) || 0;
+          openGuestOverlay(inv, true);
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    // 2. Classic link: /invite/<id>?guest=...&seats=...
     const match = window.location.pathname.match(/^\/invite\/([a-zA-Z0-9_-]+)/);
     if (!match) return false;
     const id = match[1];
@@ -1064,8 +1117,8 @@
       if (tab === 'rsvp') renderRsvpDashboard();
     });
 
-    // Bulk Guest Link Generator (supports "Guest Name | 2" per line!)
-    document.getElementById('generateBulkLinksBtn').addEventListener('click', () => {
+    // Bulk Guest Link Generator (creates ultra-short /i/<code> links for every guest!)
+    document.getElementById('generateBulkLinksBtn').addEventListener('click', async () => {
       const defaultSeats = Number((document.getElementById('bulkDefaultSeats') || {}).value || 0);
       const lines = (document.getElementById('bulkGuestTextarea').value || '')
         .split('\n')
@@ -1076,26 +1129,34 @@
         window.showToast('សូមបញ្ចូលឈ្មោះភ្ញៀវយ៉ាងតិច ១ នាក់!');
         return;
       }
-      listEl.innerHTML = lines
-        .map((line, i) => {
+      listEl.innerHTML = '<p class="helper-text">កំពុងបង្កើត Link ខ្លីសម្រាប់ភ្ញៀវទាំងអស់...</p>';
+      if (!state.id) {
+        try { await saveInvitationToServer(); } catch (e) {}
+      }
+      const rowsHtml = await Promise.all(
+        lines.map(async (line, i) => {
           const parts = line.split('|');
           const name = parts[0].trim();
           const seats = parts[1] ? Number(parts[1].trim()) || defaultSeats : defaultSeats;
-          const url = buildGuestUrl(name, seats);
+          const url = await createShortGuestUrl(name, seats);
           const seatLabel = seats > 0 ? ` • 👥 ${seats} នាក់` : '';
           const seatTxt = seats > 0 ? ` (អញ្ជើញចំនួន ${seats} នាក់)` : '';
           const msg = `សូមគោរពអញ្ជើញ ${name}${seatTxt} ចូលរួមក្នុងពិធីមង្គលការរបស់ ${state.groomKm} & ${state.brideKm} 💌`;
           const tg = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(msg)}`;
           return `
             <div class="bulk-row">
-              <div><strong>${i + 1}. ${name}</strong><span style="font-size:11px;color:var(--accent-maroon);">${seatLabel}</span></div>
+              <div>
+                <strong>${i + 1}. ${name}</strong><span style="font-size:11px;color:var(--accent-maroon);">${seatLabel}</span>
+                <div style="font-size:11px;color:var(--text-secondary);">${url}</div>
+              </div>
               <div class="bulk-row-actions">
                 <button type="button" class="btn-outline btn-sm js-bulk-copy" data-url="${url}">📋 ចម្លង</button>
                 <a class="btn-primary btn-sm" href="${tg}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">✈️ Telegram</a>
               </div>
             </div>`;
         })
-        .join('');
+      );
+      listEl.innerHTML = rowsHtml.join('');
 
       listEl.querySelectorAll('.js-bulk-copy').forEach((b) => {
         b.addEventListener('click', () => {

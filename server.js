@@ -13,6 +13,7 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const UPLOADS_DIR = path.join(PUBLIC_DIR, 'uploads');
 const DATA_DIR = path.join(__dirname, 'data');
 const INVITATIONS_FILE = path.join(DATA_DIR, 'invitations.json');
+const SHORTLINKS_FILE = path.join(DATA_DIR, 'shortlinks.json');
 
 [PUBLIC_DIR, UPLOADS_DIR, DATA_DIR].forEach((dir) => {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -20,6 +21,9 @@ const INVITATIONS_FILE = path.join(DATA_DIR, 'invitations.json');
 
 if (!fs.existsSync(INVITATIONS_FILE)) {
   fs.writeFileSync(INVITATIONS_FILE, JSON.stringify({}, null, 2), 'utf8');
+}
+if (!fs.existsSync(SHORTLINKS_FILE)) {
+  fs.writeFileSync(SHORTLINKS_FILE, JSON.stringify({}, null, 2), 'utf8');
 }
 
 // Middleware
@@ -71,6 +75,27 @@ function readInvitations() {
 
 function writeInvitations(data) {
   fs.writeFileSync(INVITATIONS_FILE, JSON.stringify(data, null, 2), 'utf8');
+}
+
+function readShortLinks() {
+  try {
+    return JSON.parse(fs.readFileSync(SHORTLINKS_FILE, 'utf8'));
+  } catch {
+    return {};
+  }
+}
+
+function writeShortLinks(data) {
+  fs.writeFileSync(SHORTLINKS_FILE, JSON.stringify(data, null, 2), 'utf8');
+}
+
+function generateShortCode() {
+  const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+  let out = '';
+  for (let i = 0; i < 5; i++) {
+    out += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return out;
 }
 
 // ================= API ROUTES =================
@@ -187,8 +212,66 @@ app.post('/api/invitations/:id/rsvp', (req, res) => {
   res.json({ ok: true, wish: newWish, wishes: inv.wishes });
 });
 
-// Serve frontend for shareable /invite/:id links
+// Create a short link /i/<code> for a specific guest & seat count
+app.post('/api/shortlinks', (req, res) => {
+  const { inviteId, guestName, seats } = req.body || {};
+  if (!inviteId) {
+    return res.status(400).json({ error: 'inviteId is required' });
+  }
+  const links = readShortLinks();
+  const cleanGuest = String(guestName || '').trim();
+  const cleanSeats = Number(seats || 0);
+
+  // Reuse existing short code if exact same invite + guest + seats
+  const existingCode = Object.keys(links).find(
+    (c) =>
+      links[c].inviteId === inviteId &&
+      links[c].guestName === cleanGuest &&
+      Number(links[c].seats || 0) === cleanSeats
+  );
+  if (existingCode) {
+    return res.json({ ok: true, code: existingCode, shortPath: `/i/${existingCode}` });
+  }
+
+  let code = generateShortCode();
+  while (links[code]) code = generateShortCode();
+
+  links[code] = {
+    inviteId,
+    guestName: cleanGuest,
+    seats: cleanSeats,
+    createdAt: new Date().toISOString()
+  };
+  writeShortLinks(links);
+  res.json({ ok: true, code, shortPath: `/i/${code}` });
+});
+
+// Resolve a short link code to its invitation + guest metadata
+app.get('/api/shortlinks/:code', (req, res) => {
+  const links = readShortLinks();
+  const entry = links[req.params.code];
+  if (!entry) {
+    return res.status(404).json({ error: 'Short link not found' });
+  }
+  const store = readInvitations();
+  const inv = store[entry.inviteId];
+  if (!inv) {
+    return res.status(404).json({ error: 'Invitation not found' });
+  }
+  res.json({
+    ok: true,
+    invitation: inv,
+    guestName: entry.guestName,
+    seats: entry.seats || 0
+  });
+});
+
+// Serve frontend for shareable /invite/:id and short /i/:code links
 app.get('/invite/:id', (_req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+});
+
+app.get('/i/:code', (_req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
 });
 
