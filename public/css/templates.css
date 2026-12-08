@@ -878,7 +878,8 @@
   justify-content: center;
   padding: 12px;
   text-align: center;
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  opacity: 0;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.35s ease 0.15s;
   z-index: 2;
 }
 
@@ -905,7 +906,7 @@
   left: 0;
   right: 0;
   height: 64%;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.16)), var(--t-hero-bg);
+  background: var(--t-hero-bg);
   clip-path: polygon(0 0, 50% 94%, 100% 0);
   border-top: 1.5px solid var(--t-accent);
   transform-origin: top center;
@@ -924,7 +925,7 @@
 
 .inv-cover-screen.opening .env-h-flap { transform: rotateX(-165deg); }
 .inv-cover-screen.opening .env-h-seal-pos { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
-.inv-cover-screen.opening .env-h-card { transform: translateY(-76px); }
+.inv-cover-screen.opening .env-h-card { opacity: 1; transform: translateY(-76px); }
 
 /* ---------- 2. VERTICAL ENVELOPE (ស្រោមសំបុត្របញ្ឈរ) ---------- */
 .env-vertical-wrap {
@@ -961,7 +962,8 @@
   justify-content: center;
   padding: 16px;
   text-align: center;
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  opacity: 0;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.35s ease 0.15s;
   z-index: 2;
 }
 
@@ -999,7 +1001,7 @@
   left: 0;
   right: 0;
   height: 44%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.14)), var(--t-hero-bg);
+  background: var(--t-hero-bg);
   clip-path: polygon(0 0, 50% 96%, 100% 0);
   border-top: 1.5px solid var(--t-accent);
   transform-origin: top center;
@@ -1019,7 +1021,7 @@
 .inv-cover-screen.opening .env-v-flap { transform: rotateX(-165deg); }
 .inv-cover-screen.opening .env-v-seal-pos,
 .inv-cover-screen.opening .env-v-ribbon { opacity: 0; }
-.inv-cover-screen.opening .env-v-card { transform: translateY(-90px); }
+.inv-cover-screen.opening .env-v-card { opacity: 1; transform: translateY(-90px); }
 
 /* ---------- 3. ROYAL DOUBLE-DOOR GATE (ទ្វារវាំងននសូត្រ 3D) ---------- */
 .inv-gate-panel {

@@ -128,12 +128,10 @@
     document.body.style.overflow = 'hidden';
 
     if (isSharedLinkMode) {
-      guestFloatingBar.innerHTML = `<button class="float-pill" id="createOwnFromGuestBtn">✨ បង្កើតធៀបការផ្ទាល់ខ្លួន</button>`;
-      document.getElementById('createOwnFromGuestBtn').addEventListener('click', () => {
-        closeGuestOverlay();
-        history.replaceState(null, '', '/');
-        switchView('gallery');
-      });
+      guestFloatingBar.classList.add('hidden');
+      guestFloatingBar.innerHTML = '';
+    } else {
+      guestFloatingBar.classList.remove('hidden');
     }
 
     window.renderInvitation(guestViewMount, dataToRender, {
