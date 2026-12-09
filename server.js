@@ -11,8 +11,12 @@ const ADMIN_PIN = process.env.ADMIN_PIN || '1688';
 const TELEGRAM_URL = process.env.TELEGRAM_URL || 'https://t.me/set_rosa';
 
 // Optional Supabase Cloud Persistence (Free Tier)
-const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
-const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY || '';
+// Auto-strip trailing /rest/v1 or / in case Data API URL was pasted directly
+const SUPABASE_URL = (process.env.SUPABASE_URL || '')
+  .trim()
+  .replace(/\/rest\/v1\/?$/i, '')
+  .replace(/\/+$/, '');
+const SUPABASE_KEY = (process.env.SUPABASE_SERVICE_KEY || '').trim();
 const USE_SUPABASE = Boolean(SUPABASE_URL && SUPABASE_KEY);
 
 const EXPECTED_ADMIN_TOKEN = crypto
