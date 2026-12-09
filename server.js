@@ -15,11 +15,18 @@ const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY || '';
 const USE_SUPABASE = Boolean(SUPABASE_URL && SUPABASE_KEY);
 
-const validAdminTokens = new Set();
+const EXPECTED_ADMIN_TOKEN = crypto
+  .createHmac('sha256', ADMIN_PIN)
+  .update('theap-meas-admin-session-v1')
+  .digest('hex');
+
+function isValidAdminToken(token) {
+  return Boolean(token && token === EXPECTED_ADMIN_TOKEN);
+}
 
 function requireAdmin(req, res, next) {
   const token = req.headers['x-admin-token'];
-  if (token && validAdminTokens.has(token)) {
+  if (isValidAdminToken(token)) {
     return next();
   }
   return res.status(401).json({ error: 'Admin PIN required' });
@@ -76,13 +83,12 @@ const uploadAudio = multer({
 
 /* ================= STORAGE & DATABASE ADAPTERS ================= */
 function sbHeaders(extra = {}) {
-  return Object.assign(
-    {
-      apikey: SUPABASE_KEY,
-      Authorization: `Bearer ${SUPABASE_KEY}`
-    },
-    extra
-  );
+  const base = { apikey: SUPABASE_KEY };
+  // Legacy JWT keys (eyJ...) require Authorization: Bearer; new sb_secret_ keys use apikey only!
+  if (SUPABASE_KEY.startsWith('eyJ')) {
+    base.Authorization = `Bearer ${SUPABASE_KEY}`;
+  }
+  return Object.assign(base, extra);
 }
 
 async function saveUploadedFile(file) {
@@ -268,14 +274,12 @@ app.post('/api/admin/login', (req, res) => {
   if (pin !== ADMIN_PIN) {
     return res.status(401).json({ ok: false, error: 'លេខសម្ងាត់ PIN មិនត្រឹមត្រូវទេ!' });
   }
-  const token = crypto.randomBytes(18).toString('hex');
-  validAdminTokens.add(token);
-  res.json({ ok: true, token });
+  res.json({ ok: true, token: EXPECTED_ADMIN_TOKEN });
 });
 
 app.get('/api/admin/verify', (req, res) => {
   const token = req.headers['x-admin-token'];
-  res.json({ ok: Boolean(token && validAdminTokens.has(token)) });
+  res.json({ ok: isValidAdminToken(token) });
 });
 
 app.get('/api/network-info', (_req, res) => {

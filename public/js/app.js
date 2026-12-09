@@ -895,7 +895,14 @@
       headers: adminHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(state)
     });
-    if (!res.ok) throw new Error('Save failed');
+    if (!res.ok) {
+      let detail = '';
+      try {
+        const j = await res.json();
+        detail = j.error || '';
+      } catch {}
+      throw new Error(detail || `HTTP ${res.status}`);
+    }
     const json = await res.json();
     state.id = json.id;
     saveState();
@@ -1316,7 +1323,7 @@
         await saveInvitationToServer();
         statusEl.textContent = '✓ បានរក្សាទុកធៀបការ រូបថត Pre-Wedding និងកម្មវិធីទាំងអស់រួចរាល់!';
       } catch (e) {
-        statusEl.textContent = '⚠️ មិនអាចភ្ជាប់ Server បានទេ (កំពុងប្រើទិន្នន័យក្នុង Browser)។';
+        statusEl.textContent = '⚠️ រក្សាទុកមិនទាន់ជោគជ័យ៖ ' + (e.message || 'សូម Refresh ហើយចូល Admin PIN ម្តងទៀត');
       }
       updateShareLinkDisplay();
     });
