@@ -7,6 +7,7 @@
 
   let state = loadState();
   let activeEventTab = 'wedding';
+  let templateSearchQuery = '';
   let skipCoverInEditor = true;
   let lightboxPhotos = [];
   let lightboxIndex = 0;
@@ -256,9 +257,18 @@
   }
 
   function renderTemplateGallery() {
-    const filtered = window.WEDDING_TEMPLATES.filter(
-      (t) => (t.eventType || 'wedding') === activeEventTab
-    );
+    const q = (templateSearchQuery || '').trim().toLowerCase();
+    const filtered = window.WEDDING_TEMPLATES.filter((t) => {
+      const matchEvent = (t.eventType || 'wedding') === activeEventTab;
+      if (!matchEvent) return false;
+      if (!q) return true;
+      return (
+        (t.nameKm || '').toLowerCase().includes(q) ||
+        (t.nameEn || '').toLowerCase().includes(q) ||
+        (t.descKm || '').toLowerCase().includes(q) ||
+        (t.categoryLabel || '').toLowerCase().includes(q)
+      );
+    });
     const kickerMap = {
       wedding: 'The Wedding Of',
       engagement: 'The Engagement Of',
@@ -1057,14 +1067,78 @@
       });
     }
 
+    // Homepage Template Search Bar
+    const searchInp = document.getElementById('templateSearchInput');
+    if (searchInp) {
+      searchInp.addEventListener('input', (e) => {
+        templateSearchQuery = e.target.value;
+        renderTemplateGallery();
+      });
+    }
+
+    // Editor Step Wizard (Next / Prev + Live Step Hint)
+    const tabOrder = ['couple', 'event', 'schedule', 'media', 'gift', 'style'];
+    const stepHints = {
+      couple: '💡 <strong>ជំហាន ១/៦៖</strong> ជ្រើសប្រភេទកម្មវិធី និងបំពេញឈ្មោះគូស្វាមីភរិយា ឬម្ចាស់កម្មវិធី',
+      event: '💡 <strong>ជំហាន ២/៦៖</strong> កំណត់ថ្ងៃខែ, ទីតាំង, Google Maps Link (បង្កើត QR ផែនទី) និង Dress Code',
+      schedule: '💡 <strong>ជំហាន ៣/៦៖</strong> ជ្រើសស្ទាយ៍កម្មវិធី (ម៉ោងឆ្វេង•Iconកណ្ដាល•កម្មវិធីស្ដាំ) និងកែកម្មវិធី ២ ថ្ងៃ',
+      media: '💡 <strong>ជំហាន ៤/៦៖</strong> Upload រូប Pre-Wedding, វីដេអូ, ភ្លេង MP3 និងបើកចលនាមេអំបៅ/ព្រិល',
+      gift: '💡 <strong>ជំហាន ៥/៦៖</strong> បញ្ចូលឈ្មោះធនាគារ លេខគណនី និង Upload រូប KHQR (ABA/ACLEDA)',
+      style: '💡 <strong>ជំហាន ៦/៦៖</strong> រើសស្រោមសំបុត្រទាំង ៩ ស្ទាយ៍ ពណ៌ផ្ទៃខាងក្រោយ រួចចុច «🔗 រក្សាទុក & ចែករំលែក»!'
+    };
+    let currentTabIdx = 0;
+
+    function activateEditorTab(tabName) {
+      const idx = tabOrder.indexOf(tabName);
+      if (idx === -1) return;
+      currentTabIdx = idx;
+      document.querySelectorAll('.editor-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.dataset.panel === tabName));
+      const hintEl = document.getElementById('editorStepHint');
+      if (hintEl) hintEl.innerHTML = stepHints[tabName] || '';
+      const cntEl = document.getElementById('wizardStepCounter');
+      if (cntEl) cntEl.textContent = `${idx + 1} / ${tabOrder.length}`;
+      const prevBtn = document.getElementById('btnPrevStep');
+      const nextBtn = document.getElementById('btnNextStep');
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.textContent = idx === tabOrder.length - 1 ? '🔗 រក្សាទុក & ចែករំលែក' : 'ជំហានបន្ទាប់ →';
+    }
+
     // Editor sidebar tabs
     document.getElementById('editorTabs').addEventListener('click', (e) => {
       const btn = e.target.closest('.editor-tab');
       if (!btn) return;
-      const tab = btn.dataset.tab;
-      document.querySelectorAll('.editor-tab').forEach((b) => b.classList.toggle('active', b === btn));
-      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.dataset.panel === tab));
+      activateEditorTab(btn.dataset.tab);
     });
+
+    const btnPrevStep = document.getElementById('btnPrevStep');
+    const btnNextStep = document.getElementById('btnNextStep');
+    if (btnPrevStep) {
+      btnPrevStep.addEventListener('click', () => {
+        if (currentTabIdx > 0) activateEditorTab(tabOrder[currentTabIdx - 1]);
+      });
+    }
+    if (btnNextStep) {
+      btnNextStep.addEventListener('click', () => {
+        if (currentTabIdx < tabOrder.length - 1) {
+          activateEditorTab(tabOrder[currentTabIdx + 1]);
+        } else {
+          document.getElementById('openShareModalBtn').click();
+        }
+      });
+    }
+
+    // Quick Editor Guide Modal
+    const guideModal = document.getElementById('editorGuideModal');
+    const openGuideBtn = document.getElementById('openEditorGuideBtn');
+    const closeGuideBtn = document.getElementById('closeEditorGuideBtn');
+    if (openGuideBtn && guideModal) {
+      openGuideBtn.addEventListener('click', () => guideModal.classList.remove('hidden'));
+      closeGuideBtn.addEventListener('click', () => guideModal.classList.add('hidden'));
+      guideModal.addEventListener('click', (e) => {
+        if (e.target === guideModal) guideModal.classList.add('hidden');
+      });
+    }
 
     // Day 1 / Day 2 sub-tabs
     document.getElementById('tabDay1Btn').addEventListener('click', () => {

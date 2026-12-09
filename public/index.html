@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Koulen&family=Moul&family=Moulpali&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=27" />
-  <link rel="stylesheet" href="/css/templates.css?v=27" />
+  <link rel="stylesheet" href="/css/styles.css?v=28" />
+  <link rel="stylesheet" href="/css/templates.css?v=28" />
 </head>
 <body>
   <!-- ================= TOP NAVIGATION ================= -->
@@ -120,6 +120,9 @@
           <h2 class="section-title">ឃ្លាំងគម្រូធៀបឌីជីថល (Templates)</h2>
           <p class="section-sub">ជ្រើសរើសប្រភេទកម្មវិធី រួចចុចលើគម្រូណាមួយដើម្បីមើលផ្ទាល់ ឬកែសម្រួល</p>
         </div>
+        <div class="gallery-search-wrap">
+          <input type="text" id="templateSearchInput" placeholder="🔍 ស្វែងរកគម្រូ (ឧ. មាស, ផ្កា, ខៀវ, ម៉ាប)..." />
+        </div>
       </div>
 
       <!-- 3 MAIN EVENT TABS -->
@@ -190,6 +193,33 @@
       </div>
     </section>
 
+    <!-- INTERACTIVE FAQ SECTION -->
+    <section class="faq-section">
+      <div class="section-header center">
+        <span class="section-eyebrow">EASY TO USE • FAQ</span>
+        <h2 class="section-title">សំណួរដែលសួរញឹកញាប់ (របៀបប្រើប្រាស់)</h2>
+        <p class="section-sub">ព័ត៌មានសង្ខេបងាយយល់សម្រាប់អតិថិជន និងភ្ញៀវកិត្តិយស</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>១. តើភ្ញៀវត្រូវដំឡើង App ដើម្បីបើកមើលធៀបការឌីជីថលទេ?</summary>
+          <p>មិនចាំបាច់ទេ! ភ្ញៀវគ្រាន់តែចុចលើ Link ខ្លី (`/i/xxxxx`) តាម Telegram, Messenger ឬស្កេន QR Code នោះធៀបការនឹងបើកឡើងភ្លាមៗយ៉ាងរលូនលើទូរស័ព្ទគ្រប់ប្រភេទ (iPhone &amp; Android)។</p>
+        </details>
+        <details class="faq-item">
+          <summary>២. តើអាចដាក់ឈ្មោះភ្ញៀវម្នាក់ៗផ្ទាល់ខ្លួន និងកំណត់ចំនួនភ្ញៀវអញ្ជើញបានទេ?</summary>
+          <p>បាន 100%! យើងអាចបង្កើត Link ខ្លីផ្ទាល់ខ្លួនសម្រាប់ភ្ញៀវម្នាក់ៗ ដោយបង្ហាញឈ្មោះភ្ញៀវនៅលើស្រោមសំបុត្រ និងកំណត់ចំនួនភ្ញៀវ (ឧ. ១ នាក់, ២ នាក់, ៤ នាក់) ព្រមទាំងផ្ញើតាម Telegram ត្រឹម ១ ចុច។</p>
+        </details>
+        <details class="faq-item">
+          <summary>៣. តើអាចបញ្ចូលរូប Pre-Wedding, វីដេអូ, ភ្លេង MP3, KHQR និងផែនទី Google Maps បានទេ?</summary>
+          <p>បានទាំងអស់! ធៀបនីមួយៗគាំទ្រការបង្ហោះរូប Pre-Wedding រហូតដល់ ១២ សន្លឹក (មាន Slideshow &amp; Lightbox), វីដេអូ YouTube/MP4, ភ្លេងកំដរ MP3, រូប KHQR (ABA/ACLEDA), QR ផែនទី Google Maps និងប្រព័ន្ធ RSVP ជូនពរ។</p>
+        </details>
+        <details class="faq-item">
+          <summary>៤. តើអាចធ្វើធៀបសម្រាប់កម្មវិធីអ្វីខ្លះក្រៅពីមង្គលការ?</summary>
+          <p><strong>ធៀបមាស</strong> មានគម្រូប្រណីតដាច់ដោយឡែកចំនួន ២៤ ស្ទាយ៍ សម្រាប់ <strong>ពិធីអាពាហ៍ពិពាហ៍ (12)</strong>, <strong>ពិធីភ្ជាប់ពាក្យ (6)</strong>, <strong>ពិធីឡើងគេហដ្ឋានថ្មី (6)</strong> និងគាំទ្រ <strong>ពិធីខួបកំណើត</strong> ផងដែរ!</p>
+        </details>
+      </div>
+    </section>
+
     <footer class="luxury-footer">
       <div class="luxury-footer-inner">
         <div class="footer-brand-row">
@@ -205,6 +235,11 @@
         </div>
       </div>
     </footer>
+
+    <!-- FLOATING TELEGRAM QUICK ORDER BUTTON -->
+    <a class="floating-tg-cta" id="floatingTelegramCta" href="https://t.me/set_rosa" target="_blank" rel="noopener noreferrer">
+      <span>✈️ ឆាតកម្ម៉ង់ធៀប</span>
+    </a>
   </main>
 
   <!-- ================= VIEW 2: STUDIO EDITOR ================= -->
@@ -215,9 +250,14 @@
         <div class="editor-top-bar">
           <button class="btn-ghost btn-sm" id="backToGalleryBtn">← គម្រូ</button>
           <div class="editor-actions-mini">
+            <button class="btn-ghost btn-sm" id="openEditorGuideBtn" title="របៀបប្រើប្រាស់">❓ ជំនួយ</button>
             <button class="btn-ghost btn-sm" id="resetSampleBtn" title="ស្តារទិន្នន័យគម្រូដើម">↺ គម្រូដើម</button>
             <button class="btn-primary btn-sm" id="openShareModalBtn">🔗 រក្សាទុក &amp; ចែករំលែក</button>
           </div>
+        </div>
+
+        <div class="editor-step-hint" id="editorStepHint">
+          💡 <strong>ជំហាន ១/៦៖</strong> បំពេញឈ្មោះគូស្វាមីភរិយា ឬម្ចាស់កម្មវិធី និងឈ្មោះឪពុកម្តាយ
         </div>
 
         <div class="editor-tabs" id="editorTabs">
@@ -634,6 +674,13 @@
             <div id="miniTemplateSwitcher" class="mini-template-grid"></div>
           </div>
         </div>
+
+        <!-- BOTTOM STEP WIZARD BAR -->
+        <div class="editor-wizard-footer">
+          <button type="button" class="btn-outline btn-sm" id="btnPrevStep">← ជំហានមុន</button>
+          <span class="wizard-step-counter" id="wizardStepCounter">1 / 6</span>
+          <button type="button" class="btn-primary btn-sm" id="btnNextStep">ជំហានបន្ទាប់ →</button>
+        </div>
       </aside>
 
       <!-- Right Panel: Live Preview -->
@@ -794,10 +841,30 @@
     </div>
   </div>
 
+  <!-- ================= QUICK EDITOR GUIDE MODAL ================= -->
+  <div id="editorGuideModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📖 របៀបបង្កើតធៀបការងាយៗក្នុង ៦ ជំហាន</h3>
+        <button class="modal-close" id="closeEditorGuideBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <ol class="guide-steps-list">
+          <li><strong>👫 គូស្វាមីភរិយា៖</strong> ជ្រើសប្រភេទកម្មវិធី (មង្គលការ / ភ្ជាប់ពាក្យ / ឡើងផ្ទះ) រួចវាយឈ្មោះ និងសេចក្ដីអញ្ជើញ។</li>
+          <li><strong>📅 ថ្ងៃ &amp; ទីតាំង៖</strong> កំណត់ថ្ងៃខែ, Google Maps Link (បង្កើត QR ផែនទីស្វ័យប្រវត្តិ) និង Dress Code។</li>
+          <li><strong>🪷 កម្មវិធី ២ ថ្ងៃ៖</strong> ជ្រើសស្ទាយ៍កម្មវិធី (ម៉ោងឆ្វេង • Icon កណ្ដាល • កម្មវិធីស្ដាំ) ហើយកែម៉ោង &amp; Icons។</li>
+          <li><strong>📸 Pre-Wedding &amp; ភ្លេង៖</strong> Upload រូប Pre-Wedding, វីដេអូ YouTube, បទ MP3 និងបើកចលនាមេអំបៅ/ព្រិល។</li>
+          <li><strong>💳 KHQR៖</strong> បង្ហោះរូប QR ធនាគារ (ABA/ACLEDA) និងលេខគណនី។</li>
+          <li><strong>🎨 គម្រូ &amp; 🔗 ចែករំលែក៖</strong> រើសស្រោមសំបុត្រទាំង ៩ ស្ទាយ៍ រួចចុច <strong>«🔗 រក្សាទុក &amp; ចែករំលែក»</strong> ដើម្បីបាន Link ខ្លី `/i/xxxxx`!</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
   <div id="toastNotification" class="toast hidden"></div>
 
-  <script src="/js/templates-data.js?v=26"></script>
-  <script src="/js/renderer.js?v=26"></script>
-  <script src="/js/app.js?v=26"></script>
+  <script src="/js/templates-data.js?v=28"></script>
+  <script src="/js/renderer.js?v=28"></script>
+  <script src="/js/app.js?v=28"></script>
 </body>
 </html>
