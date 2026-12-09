@@ -455,15 +455,14 @@ function sendInvitationHtmlWithOg(req, res, inv, guestName, seats) {
   const ogDesc = `សូមគោរពអញ្ជើញ ${cleanGuest}${seatNote}${dateNote}`;
 
   const evtType = (inv && inv.eventType) || 'wedding';
+  const isCustomUrl = (u) => Boolean(u && !u.startsWith('data:') && u !== '/images/couple-portrait.jpg');
+  const uploadedGallery = (inv && inv.galleryPhotos || []).find(isCustomUrl);
   let rawImg =
-    (inv && inv.coverPhoto) ||
-    (inv && inv.galleryPhotos && inv.galleryPhotos[0]) ||
+    (inv && isCustomUrl(inv.coverPhoto) ? inv.coverPhoto : '') ||
+    uploadedGallery ||
+    (inv && isCustomUrl(inv.customBgPhoto) ? inv.customBgPhoto : '') ||
     (evtType === 'wedding' ? '/images/couple-portrait.jpg' : '/images/logo-theap-meas.jpg');
 
-  // Data URLs cannot be used as og:image by Telegram/Messenger -> fallback cleanly
-  if (!rawImg || rawImg.startsWith('data:')) {
-    rawImg = evtType === 'wedding' ? '/images/couple-portrait.jpg' : '/images/logo-theap-meas.jpg';
-  }
   const ogImage = /^https?:\/\//i.test(rawImg)
     ? rawImg
     : `${origin}${rawImg.startsWith('/') ? '' : '/'}${rawImg}`;
