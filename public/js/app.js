@@ -13,7 +13,7 @@
   let shareOrigin = window.location.origin;
   let adminToken = sessionStorage.getItem('theap_meas_admin_token') || '';
   let isAdminUnlocked = false;
-  let shopTelegramUrl = 'https://t.me/theapmeas';
+  let shopTelegramUrl = 'https://t.me/set_rosa';
   let pendingAdminAction = null;
 
   function adminHeaders(extra = {}) {

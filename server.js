@@ -8,7 +8,7 @@ const os = require('os');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = process.env.ADMIN_PIN || '1688';
-const TELEGRAM_URL = process.env.TELEGRAM_URL || 'https://t.me/theapmeas';
+const TELEGRAM_URL = process.env.TELEGRAM_URL || 'https://t.me/set_rosa';
 const validAdminTokens = new Set();
 
 function requireAdmin(req, res, next) {
