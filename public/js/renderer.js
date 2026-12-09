@@ -265,6 +265,22 @@
     const lang = options.lang || container._lang || 'km';
     container._lang = lang;
     const t = I18N[lang] || I18N.km;
+    const evtType = data.eventType || tpl.eventType || 'wedding';
+
+    // Smart event-aware labels (Wedding vs Engagement vs Housewarming)
+    const person1Label =
+      evtType === 'housewarming'
+        ? (lang === 'en' ? 'Host' : 'ម្ចាស់គេហដ្ឋាន')
+        : evtType === 'engagement'
+          ? (lang === 'en' ? 'The Fiancé' : 'គូដណ្ដឹងខាងប្រុស')
+          : t.groomLabel;
+    const person2Label =
+      evtType === 'housewarming'
+        ? (lang === 'en' ? 'Hostess' : 'ម្ចាស់គេហដ្ឋាន')
+        : evtType === 'engagement'
+          ? (lang === 'en' ? 'The Fiancée' : 'គូដណ្ដឹងខាងស្រី')
+          : t.brideLabel;
+    const showParentsRow = evtType !== 'housewarming';
 
     const bgUrl = resolveBackgroundUrl(data, tpl);
     const showCover = Boolean(data.coverEnabled) && !options.skipCover;
@@ -622,6 +638,9 @@
 
             <!-- 2. សេចក្ដីអញ្ជើញ & ឈ្មោះឪពុកម្ដាយ ខាងប្រុស / ខាងស្រី -->
             <div class="inv-formal-sub">${t.formalSub}</div>
+            ${
+              showParentsRow
+                ? `
             <div class="inv-hero-parents-grid">
               <div class="inv-hero-parent-col">
                 <div class="inv-hero-parent-role">${t.groomParents}</div>
@@ -631,7 +650,9 @@
                 <div class="inv-hero-parent-role">${t.brideParents}</div>
                 <div class="inv-hero-parent-name">${escapeHtml(data.brideParents)}</div>
               </div>
-            </div>
+            </div>`
+                : ''
+            }
 
             <div class="inv-hero-divider"><span>✦</span></div>
 
@@ -645,16 +666,16 @@
               <p class="inv-hero-letter-text">${escapeHtml(data.invitationText)}</p>
             </div>
 
-            <!-- 4. ឈ្មោះកូនប្រុសនាម & កូនស្រីនាម -->
+            <!-- 4. ឈ្មោះគូស្វាមីភរិយា / គូដណ្ដឹង / ម្ចាស់គេហដ្ឋាន -->
             <div class="inv-hero-couple-grid">
               <div class="inv-hero-person">
-                <span class="inv-person-label">${t.groomLabel}</span>
+                <span class="inv-person-label">${person1Label}</span>
                 <span class="inv-person-name-km">${escapeHtml(lang === 'en' ? data.groomEn : data.groomKm)}</span>
                 <span class="inv-person-name-en">${escapeHtml(lang === 'en' ? data.groomKm : data.groomEn)}</span>
               </div>
               <div class="inv-hero-couple-amp">&amp;</div>
               <div class="inv-hero-person">
-                <span class="inv-person-label">${t.brideLabel}</span>
+                <span class="inv-person-label">${person2Label}</span>
                 <span class="inv-person-name-km">${escapeHtml(lang === 'en' ? data.brideEn : data.brideKm)}</span>
                 <span class="inv-person-name-en">${escapeHtml(lang === 'en' ? data.brideKm : data.brideEn)}</span>
               </div>

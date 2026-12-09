@@ -6,7 +6,7 @@
   const STORAGE_KEY = 'serey_mongkol_invitation_v7';
 
   let state = loadState();
-  let activeCategory = 'all';
+  let activeEventTab = 'wedding';
   let skipCoverInEditor = true;
   let lightboxPhotos = [];
   let lightboxIndex = 0;
@@ -156,12 +156,39 @@
     document.body.style.overflow = '';
   }
 
-  /* ================= TEMPLATE GALLERY ================= */
+  /* ================= TEMPLATE GALLERY (3 EVENT TABS) ================= */
+  function applyTemplateAndEventPreset(tpl) {
+    if (!tpl) return;
+    const evt = tpl.eventType || 'wedding';
+    state.templateId = tpl.id;
+    state.eventType = evt;
+    if (!state.customBgPhoto && tpl.defaultBgId) state.bgPresetId = tpl.defaultBgId;
+    if (tpl.defaultEnvelope) state.envelopeStyle = tpl.defaultEnvelope;
+    state.customBgColor = '';
+    state.customAccentColor = '';
+    const preset = window.EVENT_PRESETS && window.EVENT_PRESETS[evt];
+    if (preset) {
+      state.titleKm = preset.titleKm;
+      state.titleEn = preset.titleEn;
+      state.invitationText = preset.invitationText;
+      state.day1Title = preset.day1Title;
+      state.day1Schedule = JSON.parse(JSON.stringify(preset.day1Schedule));
+      state.day2Title = preset.day2Title;
+      state.day2Schedule = JSON.parse(JSON.stringify(preset.day2Schedule));
+    }
+    saveState();
+  }
+
   function renderTemplateGallery() {
-    const filtered =
-      activeCategory === 'all'
-        ? window.WEDDING_TEMPLATES
-        : window.WEDDING_TEMPLATES.filter((t) => t.category === activeCategory);
+    const filtered = window.WEDDING_TEMPLATES.filter(
+      (t) => (t.eventType || 'wedding') === activeEventTab
+    );
+    const kickerMap = {
+      wedding: 'The Wedding Of',
+      engagement: 'The Engagement Of',
+      housewarming: 'Housewarming Of'
+    };
+    const kicker = kickerMap[activeEventTab] || 'The Wedding Of';
 
     templateGrid.innerHTML = filtered
       .map(
@@ -172,11 +199,11 @@
           <div class="template-mini-card" style="background:${tpl.miniBg}; color:${tpl.miniColor}; border:1.5px solid ${tpl.miniBorder}; justify-content:flex-end; padding-bottom:16px;">
             <div style="position:absolute;inset:0;background-image:url('${state.coverPhoto || '/images/couple-portrait.jpg'}');background-size:cover;background-position:center 20%;opacity:0.28;"></div>
             <div style="position:relative;z-index:2;">
-              <div style="font-size:8.5px;letter-spacing:2px;text-transform:uppercase;opacity:0.88;margin-bottom:5px;">The Wedding Of</div>
+              <div style="font-size:8.5px;letter-spacing:2px;text-transform:uppercase;opacity:0.88;margin-bottom:5px;">${kicker}</div>
               <div style="font-family:var(--font-moul);font-size:13px;line-height:1.78;margin-bottom:4px;">${state.groomKm}<br/>&amp; ${state.brideKm}</div>
               <div style="width:40px;height:1px;background:${tpl.miniBorder};margin:6px auto;"></div>
               <div style="font-size:10px;opacity:0.92;">${state.dateDisplayKm}</div>
-              <div style="margin-top:10px;display:inline-block;padding:4px 14px;border-radius:999px;border:1px solid ${tpl.miniBorder};background:rgba(0,0,0,0.16);font-size:10px;font-weight:600;">💌 បើកធៀបការ</div>
+              <div style="margin-top:10px;display:inline-block;padding:4px 14px;border-radius:999px;border:1px solid ${tpl.miniBorder};background:rgba(0,0,0,0.16);font-size:10px;font-weight:600;">💌 បើកធៀប</div>
             </div>
           </div>
         </div>
@@ -196,9 +223,7 @@
     templateGrid.querySelectorAll('.js-use-tpl').forEach((btn) => {
       btn.addEventListener('click', () => {
         const tpl = window.WEDDING_TEMPLATES.find((t) => t.id === btn.dataset.id);
-        state.templateId = btn.dataset.id;
-        if (tpl && !state.customBgPhoto) state.bgPresetId = tpl.defaultBgId;
-        saveState();
+        applyTemplateAndEventPreset(tpl);
         switchView('editor');
         window.showToast('បានជ្រើសរើសគម្រូរួចរាល់!');
       });
@@ -207,9 +232,7 @@
     templateGrid.querySelectorAll('.js-preview-tpl').forEach((btn) => {
       btn.addEventListener('click', () => {
         const tpl = window.WEDDING_TEMPLATES.find((t) => t.id === btn.dataset.id);
-        state.templateId = btn.dataset.id;
-        if (tpl && !state.customBgPhoto) state.bgPresetId = tpl.defaultBgId;
-        saveState();
+        applyTemplateAndEventPreset(tpl);
         openGuestOverlay(state, false);
       });
     });
@@ -912,14 +935,19 @@
       openGuestOverlay(state, false);
     });
 
-    // Category filter
-    document.getElementById('categoryFilterTabs').addEventListener('click', (e) => {
-      const btn = e.target.closest('.filter-tab');
-      if (!btn) return;
-      activeCategory = btn.dataset.category;
-      document.querySelectorAll('.filter-tab').forEach((b) => b.classList.toggle('active', b === btn));
-      renderTemplateGallery();
-    });
+    // 3 Main Event Tabs (Wedding / Engagement / Housewarming)
+    const eventMainTabs = document.getElementById('eventMainTabs');
+    if (eventMainTabs) {
+      eventMainTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.event-main-tab');
+        if (!btn) return;
+        activeEventTab = btn.dataset.event;
+        eventMainTabs.querySelectorAll('.event-main-tab').forEach((b) =>
+          b.classList.toggle('active', b === btn)
+        );
+        renderTemplateGallery();
+      });
+    }
 
     // Editor sidebar tabs
     document.getElementById('editorTabs').addEventListener('click', (e) => {
@@ -952,6 +980,7 @@
         if (!btn) return;
         const preset = window.EVENT_PRESETS && window.EVENT_PRESETS[btn.dataset.preset];
         if (!preset) return;
+        state.eventType = btn.dataset.preset;
         state.titleKm = preset.titleKm;
         state.titleEn = preset.titleEn;
         state.invitationText = preset.invitationText;

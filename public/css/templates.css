@@ -1355,3 +1355,271 @@
   color: var(--t-muted);
   margin: 0;
 }
+
+/* ==========================================================================
+   6 DISTINCT ENGAGEMENT TEMPLATES (កម្មវិធីភ្ជាប់ពាក្យ)
+   ========================================================================== */
+
+/* E1. SAKURA PROMISE */
+.inv-root.tpl-eng-sakura {
+  --t-page-bg: #fff5f8;
+  --t-surface: rgba(255, 255, 255, 0.92);
+  --t-surface-solid: #ffffff;
+  --t-primary: #9e2f50;
+  --t-accent: #e07b9a;
+  --t-gold-grad: linear-gradient(120deg, #a63456, #f09cb6, #8f2847);
+  --t-text: #3c1f28;
+  --t-muted: #855e6a;
+  --t-border: rgba(224, 123, 154, 0.45);
+  --t-cover-overlay: linear-gradient(180deg, rgba(255, 240, 246, 0.25) 0%, rgba(248, 214, 226, 0.72) 55%, rgba(240, 194, 212, 0.94) 100%);
+  --t-cover-text: #7d213d;
+  --t-btn-bg: linear-gradient(135deg, #d6698a, #9e2f50);
+  --t-btn-text: #ffffff;
+  --t-hero-bg: #fff5f8;
+  --t-poster-fade: linear-gradient(180deg, rgba(255, 245, 248, 0.08) 0%, rgba(255, 238, 244, 0.3) 45%, rgba(255, 245, 248, 0.94) 84%, #fff5f8 100%);
+  --t-hero-text: #7d213d;
+  --t-radius: 30px;
+}
+.tpl-eng-sakura .inv-cover-couple { background: none; -webkit-text-fill-color: #7d213d; }
+.tpl-eng-sakura .inv-guest-box { background: rgba(255, 255, 255, 0.82); color: #7d213d; }
+
+/* E2. ROYAL JADE & GOLD */
+.inv-root.tpl-eng-jade {
+  --t-page-bg: #edf7f4;
+  --t-surface: #ffffff;
+  --t-surface-solid: #ffffff;
+  --t-primary: #14594c;
+  --t-accent: #d4a644;
+  --t-text: #152e28;
+  --t-muted: #4b6e65;
+  --t-border: rgba(212, 166, 68, 0.56);
+  --t-cover-overlay: linear-gradient(180deg, rgba(14, 66, 56, 0.28) 0%, rgba(14, 66, 56, 0.68) 55%, rgba(9, 44, 37, 0.94) 100%);
+  --t-cover-text: #fae8be;
+  --t-btn-bg: linear-gradient(135deg, #deb04d, #b08224);
+  --t-btn-text: #0e3830;
+  --t-hero-bg: #0f473c;
+  --t-poster-fade: linear-gradient(180deg, rgba(15, 71, 60, 0.1) 0%, rgba(15, 71, 60, 0.3) 45%, rgba(15, 71, 60, 0.9) 82%, #0f473c 100%);
+  --t-hero-text: #fae8be;
+  --t-radius: 16px;
+}
+.tpl-eng-jade .inv-formal-section { outline: 1.5px solid var(--t-accent); outline-offset: -8px; }
+
+/* E3. PEARL CHAMPAGNE (Editorial Clean) */
+.inv-root.tpl-eng-pearl {
+  --t-page-bg: #f8f4ee;
+  --t-surface: #ffffff;
+  --t-surface-solid: #ffffff;
+  --t-primary: #4c3a2b;
+  --t-accent: #bfa074;
+  --t-gold-grad: linear-gradient(120deg, #5c4634, #c9ab7f, #443325);
+  --t-text: #33271e;
+  --t-muted: #7a6a5d;
+  --t-border: rgba(191, 160, 116, 0.42);
+  --t-cover-overlay: linear-gradient(180deg, rgba(252, 248, 242, 0.22) 0%, rgba(244, 236, 224, 0.72) 55%, rgba(235, 224, 208, 0.95) 100%);
+  --t-cover-text: #3e2e21;
+  --t-btn-bg: #4c3a2b;
+  --t-btn-text: #fff9f0;
+  --t-hero-bg: #f8f4ee;
+  --t-poster-fade: linear-gradient(180deg, rgba(248, 244, 238, 0.05) 0%, rgba(248, 244, 238, 0.25) 46%, rgba(248, 244, 238, 0.94) 84%, #f8f4ee 100%);
+  --t-hero-text: #3e2e21;
+  --t-radius: 6px;
+}
+.tpl-eng-pearl .inv-cover-couple { background: none; -webkit-text-fill-color: #3e2e21; }
+.tpl-eng-pearl .inv-guest-box { background: rgba(255, 255, 255, 0.85); color: #3e2e21; }
+
+/* E4. BURGUNDY PROMISE */
+.inv-root.tpl-eng-burgundy {
+  --t-page-bg: #faf0f3;
+  --t-surface: #fffafd;
+  --t-surface-solid: #fffafd;
+  --t-primary: #6b112c;
+  --t-accent: #d9a441;
+  --t-text: #2e121a;
+  --t-muted: #734c57;
+  --t-border: rgba(217, 164, 65, 0.56);
+  --t-cover-overlay: linear-gradient(180deg, rgba(61, 9, 24, 0.3) 0%, rgba(61, 9, 24, 0.68) 55%, rgba(40, 5, 15, 0.95) 100%);
+  --t-cover-text: #fce6b4;
+  --t-btn-bg: linear-gradient(135deg, #e0ad48, #b07d20);
+  --t-btn-text: #380816;
+  --t-hero-bg: #450a1c;
+  --t-poster-fade: linear-gradient(180deg, rgba(69, 10, 28, 0.12) 0%, rgba(69, 10, 28, 0.32) 44%, rgba(69, 10, 28, 0.9) 82%, #450a1c 100%);
+  --t-hero-text: #fce6b4;
+  --t-radius: 18px;
+}
+
+/* E5. PEACH BLOSSOM */
+.inv-root.tpl-eng-peach {
+  --t-page-bg: #fff7f2;
+  --t-surface: rgba(255, 255, 255, 0.93);
+  --t-surface-solid: #ffffff;
+  --t-primary: #9e4b30;
+  --t-accent: #e09172;
+  --t-gold-grad: linear-gradient(120deg, #a65235, #eba488, #8c3e24);
+  --t-text: #3d2219;
+  --t-muted: #856154;
+  --t-border: rgba(224, 145, 114, 0.45);
+  --t-cover-overlay: linear-gradient(180deg, rgba(255, 244, 238, 0.25) 0%, rgba(248, 222, 208, 0.7) 55%, rgba(240, 204, 185, 0.94) 100%);
+  --t-cover-text: #7d361f;
+  --t-btn-bg: linear-gradient(135deg, #dc8260, #a84f32);
+  --t-btn-text: #ffffff;
+  --t-hero-bg: #fff7f2;
+  --t-poster-fade: linear-gradient(180deg, rgba(255, 247, 242, 0.08) 0%, rgba(255, 238, 228, 0.3) 45%, rgba(255, 247, 242, 0.94) 84%, #fff7f2 100%);
+  --t-hero-text: #7d361f;
+  --t-radius: 28px;
+}
+.tpl-eng-peach .inv-cover-couple { background: none; -webkit-text-fill-color: #7d361f; }
+.tpl-eng-peach .inv-guest-box { background: rgba(255, 255, 255, 0.82); color: #7d361f; }
+
+/* E6. SAPPHIRE STARLIGHT */
+.inv-root.tpl-eng-sapphire {
+  --t-page-bg: #0c1933;
+  --t-surface: rgba(18, 35, 68, 0.9);
+  --t-surface-solid: #132548;
+  --t-primary: #c9deff;
+  --t-accent: #8fb4e8;
+  --t-gold-grad: linear-gradient(120deg, #9ec0f2, #ffffff, #7ea6e0);
+  --t-text: #f0f5ff;
+  --t-muted: #a9bddb;
+  --t-border: rgba(143, 180, 232, 0.4);
+  --t-cover-overlay: linear-gradient(180deg, rgba(12, 25, 51, 0.24) 0%, rgba(12, 25, 51, 0.64) 55%, rgba(8, 17, 36, 0.95) 100%);
+  --t-cover-text: #eef4ff;
+  --t-btn-bg: linear-gradient(135deg, #8fb4e8, #5d86c4);
+  --t-btn-text: #0a1730;
+  --t-hero-bg: #0c1933;
+  --t-poster-fade: linear-gradient(180deg, rgba(12, 25, 51, 0.1) 0%, rgba(12, 25, 51, 0.32) 45%, rgba(12, 25, 51, 0.92) 82%, #0c1933 100%);
+  --t-hero-text: #eef4ff;
+  --t-radius: 8px;
+}
+.tpl-eng-sapphire .inv-formal-section { border-top: 3px solid var(--t-accent); }
+
+/* ==========================================================================
+   6 DISTINCT HOUSEWARMING TEMPLATES (ឡើងគេហដ្ឋានថ្មី)
+   ========================================================================== */
+
+/* H1. GOLDEN VILLA PROSPERITY */
+.inv-root.tpl-hw-villa {
+  --t-page-bg: #f8f1e7;
+  --t-surface: #fffdf9;
+  --t-surface-solid: #fffdf9;
+  --t-primary: #5e3819;
+  --t-accent: #cf9938;
+  --t-text: #2e1d0f;
+  --t-muted: #755b46;
+  --t-border: rgba(207, 153, 56, 0.56);
+  --t-cover-overlay: linear-gradient(180deg, rgba(54, 32, 16, 0.28) 0%, rgba(54, 32, 16, 0.68) 55%, rgba(36, 20, 9, 0.94) 100%);
+  --t-cover-text: #fce8b6;
+  --t-btn-bg: linear-gradient(135deg, #dca947, #a8751d);
+  --t-btn-text: #2e1808;
+  --t-hero-bg: #3d2411;
+  --t-poster-fade: linear-gradient(180deg, rgba(61, 36, 17, 0.12) 0%, rgba(61, 36, 17, 0.32) 45%, rgba(61, 36, 17, 0.9) 82%, #3d2411 100%);
+  --t-hero-text: #fce8b6;
+  --t-radius: 16px;
+}
+
+/* H2. EMERALD SERENITY */
+.inv-root.tpl-hw-emerald {
+  --t-page-bg: #eef7f3;
+  --t-surface: #ffffff;
+  --t-surface-solid: #ffffff;
+  --t-primary: #124d39;
+  --t-accent: #cfa248;
+  --t-text: #142b23;
+  --t-muted: #4b695e;
+  --t-border: rgba(207, 162, 72, 0.52);
+  --t-cover-overlay: linear-gradient(180deg, rgba(12, 51, 37, 0.28) 0%, rgba(12, 51, 37, 0.66) 55%, rgba(8, 36, 26, 0.94) 100%);
+  --t-cover-text: #f9e7ba;
+  --t-btn-bg: linear-gradient(135deg, #d7a94c, #a67822);
+  --t-btn-text: #0b3023;
+  --t-hero-bg: #0e3b2b;
+  --t-poster-fade: linear-gradient(180deg, rgba(14, 59, 43, 0.12) 0%, rgba(14, 59, 43, 0.3) 45%, rgba(14, 59, 43, 0.9) 82%, #0e3b2b 100%);
+  --t-hero-text: #f9e7ba;
+  --t-radius: 22px;
+}
+
+/* H3. MODERN ARCHITECTURAL MARBLE */
+.inv-root.tpl-hw-marble {
+  --t-page-bg: #f1f0ed;
+  --t-surface: #ffffff;
+  --t-surface-solid: #ffffff;
+  --t-primary: #26292e;
+  --t-accent: #9c865b;
+  --t-gold-grad: linear-gradient(120deg, #26292e, #7c6b4a, #26292e);
+  --t-text: #22252a;
+  --t-muted: #666a70;
+  --t-border: rgba(38, 41, 46, 0.2);
+  --t-cover-overlay: linear-gradient(180deg, rgba(244, 243, 240, 0.26) 0%, rgba(235, 233, 228, 0.74) 55%, rgba(226, 223, 217, 0.96) 100%);
+  --t-cover-text: #22252a;
+  --t-btn-bg: #26292e;
+  --t-btn-text: #ffffff;
+  --t-hero-bg: #f1f0ed;
+  --t-poster-fade: linear-gradient(180deg, rgba(241, 240, 237, 0.06) 0%, rgba(241, 240, 237, 0.28) 46%, rgba(241, 240, 237, 0.94) 84%, #f1f0ed 100%);
+  --t-hero-text: #22252a;
+  --t-radius: 2px;
+}
+.tpl-hw-marble .inv-cover-couple { background: none; -webkit-text-fill-color: #22252a; }
+.tpl-hw-marble .inv-guest-box { background: rgba(255, 255, 255, 0.86); color: #22252a; border-radius: 2px; }
+.tpl-hw-marble .inv-open-btn, .tpl-hw-marble .inv-action-btn { border-radius: 2px; }
+
+/* H4. SACRED LOTUS BLESSING (Saffron Gold) */
+.inv-root.tpl-hw-lotus {
+  --t-page-bg: #fdf6e9;
+  --t-surface: #fffdf7;
+  --t-surface-solid: #fffdf7;
+  --t-primary: #9c560d;
+  --t-accent: #de9626;
+  --t-gold-grad: linear-gradient(120deg, #9c560d, #f0b243, #874708);
+  --t-text: #38220c;
+  --t-muted: #7d5f3e;
+  --t-border: rgba(222, 150, 38, 0.52);
+  --t-cover-overlay: linear-gradient(180deg, rgba(138, 79, 13, 0.26) 0%, rgba(138, 79, 13, 0.66) 55%, rgba(92, 50, 6, 0.94) 100%);
+  --t-cover-text: #fff5d6;
+  --t-btn-bg: linear-gradient(135deg, #ebaa38, #b86c14);
+  --t-btn-text: #ffffff;
+  --t-hero-bg: #8a4f0d;
+  --t-poster-fade: linear-gradient(180deg, rgba(138, 79, 13, 0.1) 0%, rgba(138, 79, 13, 0.3) 45%, rgba(138, 79, 13, 0.9) 82%, #8a4f0d 100%);
+  --t-hero-text: #fff5d6;
+  --t-radius: 20px;
+}
+
+/* H5. NORDIC SAGE & LINEN */
+.inv-root.tpl-hw-sage {
+  --t-page-bg: #f4f7f2;
+  --t-surface: #ffffff;
+  --t-surface-solid: #ffffff;
+  --t-primary: #344d35;
+  --t-accent: #829c83;
+  --t-gold-grad: linear-gradient(120deg, #344d35, #7e9c7f, #2a402b);
+  --t-text: #223023;
+  --t-muted: #5d705e;
+  --t-border: rgba(130, 156, 131, 0.45);
+  --t-cover-overlay: linear-gradient(180deg, rgba(244, 247, 242, 0.24) 0%, rgba(226, 235, 222, 0.72) 55%, rgba(212, 224, 208, 0.95) 100%);
+  --t-cover-text: #293f2a;
+  --t-btn-bg: linear-gradient(135deg, #6b876c, #3f5c41);
+  --t-btn-text: #ffffff;
+  --t-hero-bg: #f4f7f2;
+  --t-poster-fade: linear-gradient(180deg, rgba(244, 247, 242, 0.06) 0%, rgba(244, 247, 242, 0.28) 46%, rgba(244, 247, 242, 0.94) 84%, #f4f7f2 100%);
+  --t-hero-text: #293f2a;
+  --t-radius: 26px;
+}
+.tpl-hw-sage .inv-cover-couple { background: none; -webkit-text-fill-color: #293f2a; }
+.tpl-hw-sage .inv-guest-box { background: rgba(255, 255, 255, 0.84); color: #293f2a; }
+
+/* H6. ROYAL NAVY RESIDENCE */
+.inv-root.tpl-hw-navy {
+  --t-page-bg: #0a1529;
+  --t-surface: rgba(15, 28, 52, 0.92);
+  --t-surface-solid: #10203d;
+  --t-primary: #f7d688;
+  --t-accent: #dfb050;
+  --t-text: #f5f2eb;
+  --t-muted: #b0bfd9;
+  --t-border: rgba(223, 176, 80, 0.45);
+  --t-cover-overlay: linear-gradient(180deg, rgba(10, 21, 41, 0.22) 0%, rgba(10, 21, 41, 0.62) 55%, rgba(7, 15, 31, 0.95) 100%);
+  --t-cover-text: #fce8af;
+  --t-btn-bg: linear-gradient(135deg, #e0b04c, #b58220);
+  --t-btn-text: #0a1529;
+  --t-hero-bg: #0a1529;
+  --t-poster-fade: linear-gradient(180deg, rgba(10, 21, 41, 0.1) 0%, rgba(10, 21, 41, 0.3) 45%, rgba(10, 21, 41, 0.92) 82%, #0a1529 100%);
+  --t-hero-text: #fce8af;
+  --t-radius: 14px;
+}

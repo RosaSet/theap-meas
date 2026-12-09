@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Koulen&family=Moul&family=Moulpali&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=21" />
-  <link rel="stylesheet" href="/css/templates.css?v=21" />
+  <link rel="stylesheet" href="/css/styles.css?v=22" />
+  <link rel="stylesheet" href="/css/templates.css?v=22" />
 </head>
 <body>
   <!-- ================= TOP NAVIGATION ================= -->
@@ -57,7 +57,8 @@
             <button class="btn-outline btn-lg" id="heroQuickPreviewBtn">👁 មើលគម្រូផ្ទាល់</button>
           </div>
           <div class="hero-trust-row">
-            <div class="trust-pill"><strong>12</strong> គម្រូប្រណីត</div>
+            <div class="trust-pill"><strong>24</strong> គម្រូប្រណីត</div>
+            <div class="trust-pill"><strong>3</strong> ប្រភេទកម្មវិធី</div>
             <div class="trust-pill"><strong>4</strong> ស្ទាយ៍ស្រោមសំបុត្រ</div>
             <div class="trust-pill"><strong>KH / EN</strong> ២ ភាសា</div>
             <div class="trust-pill"><strong>RSVP + KHQR</strong> គ្រប់ជ្រុងជ្រោយ</div>
@@ -89,7 +90,7 @@
           <span class="step-num">01</span>
           <div>
             <strong>ជ្រើសរើសគម្រូ &amp; ស្រោមសំបុត្រ</strong>
-            <span>មាន ១២ គម្រូប្រណីត និង ៤ ស្ទាយ៍ស្រោមសំបុត្រ 3D</span>
+            <span>មាន ២៤ គម្រូប្រណីត (អាពាហ៍ពិពាហ៍, ភ្ជាប់ពាក្យ, ឡើងគេហដ្ឋានថ្មី)</span>
           </div>
         </div>
         <div class="step-pill-card">
@@ -113,16 +114,34 @@
       <div class="section-header">
         <div>
           <span class="section-eyebrow">CURATED COLLECTION</span>
-          <h2 class="section-title">ឃ្លាំងគម្រូធៀបការឌីជីថល (Templates)</h2>
-          <p class="section-sub">ចុចលើគម្រូណាមួយដើម្បីមើលផ្ទាល់ ឬចូលកែសម្រួលតាមចិត្ត</p>
+          <h2 class="section-title">ឃ្លាំងគម្រូធៀបឌីជីថល (Templates)</h2>
+          <p class="section-sub">ជ្រើសរើសប្រភេទកម្មវិធី រួចចុចលើគម្រូណាមួយដើម្បីមើលផ្ទាល់ ឬកែសម្រួល</p>
         </div>
-        <div class="filter-tabs" id="categoryFilterTabs">
-          <button class="filter-tab active" data-category="all">ទាំងអស់ (12)</button>
-          <button class="filter-tab" data-category="khmer">ប្រពៃណីខ្មែរ</button>
-          <button class="filter-tab" data-category="luxury">ទំនើបប្រណីត</button>
-          <button class="filter-tab" data-category="floral">ផ្កា &amp; រ៉ូមែនទិក</button>
-          <button class="filter-tab" data-category="minimal">សាមញ្ញស្អាត</button>
-        </div>
+      </div>
+
+      <!-- 3 MAIN EVENT TABS -->
+      <div class="event-main-tabs" id="eventMainTabs">
+        <button class="event-main-tab active" data-event="wedding">
+          <span class="emt-icon">💍</span>
+          <div>
+            <strong>អាពាហ៍ពិពាហ៍</strong>
+            <span>Wedding • 12 គម្រូ</span>
+          </div>
+        </button>
+        <button class="event-main-tab" data-event="engagement">
+          <span class="emt-icon">💐</span>
+          <div>
+            <strong>កម្មវិធីភ្ជាប់ពាក្យ</strong>
+            <span>Engagement • 6 គម្រូ</span>
+          </div>
+        </button>
+        <button class="event-main-tab" data-event="housewarming">
+          <span class="emt-icon">🏠</span>
+          <div>
+            <strong>ឡើងគេហដ្ឋានថ្មី</strong>
+            <span>Housewarming • 6 គម្រូ</span>
+          </div>
+        </button>
       </div>
 
       <div class="template-grid" id="templateGrid"></div>
@@ -562,7 +581,7 @@
             </div>
             <button type="button" class="btn-ghost btn-sm" id="resetColorsBtn">↺ ស្តារពណ៌ដើមរបស់គម្រូ</button>
 
-            <div class="form-divider">ជ្រើសរើសគម្រូធៀបការ (12 Templates)</div>
+            <div class="form-divider">ជ្រើសរើសគម្រូធៀប (24 Templates)</div>
             <p class="helper-text">ប្តូរគម្រូធៀបការភ្លាមៗដោយមិនបាត់បង់ទិន្នន័យ និងរូបភាពរបស់អ្នក</p>
             <div id="miniTemplateSwitcher" class="mini-template-grid"></div>
           </div>
@@ -704,8 +723,8 @@
 
   <div id="toastNotification" class="toast hidden"></div>
 
-  <script src="/js/templates-data.js?v=21"></script>
-  <script src="/js/renderer.js?v=21"></script>
-  <script src="/js/app.js?v=21"></script>
+  <script src="/js/templates-data.js?v=22"></script>
+  <script src="/js/renderer.js?v=22"></script>
+  <script src="/js/app.js?v=22"></script>
 </body>
 </html>
