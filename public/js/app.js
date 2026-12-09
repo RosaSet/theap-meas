@@ -1095,7 +1095,11 @@
       document.querySelectorAll('.editor-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
       document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.dataset.panel === tabName));
       const hintEl = document.getElementById('editorStepHint');
-      if (hintEl) hintEl.innerHTML = stepHints[tabName] || '';
+      if (hintEl) {
+        hintEl.innerHTML = `<span class="step-dot">${idx + 1}</span><span>${(stepHints[tabName] || '').replace(/^💡\s*/, '')}</span>`;
+      }
+      const progEl = document.getElementById('editorProgressFill');
+      if (progEl) progEl.style.width = `${((idx + 1) / tabOrder.length) * 100}%`;
       const cntEl = document.getElementById('wizardStepCounter');
       if (cntEl) cntEl.textContent = `${idx + 1} / ${tabOrder.length}`;
       const prevBtn = document.getElementById('btnPrevStep');
