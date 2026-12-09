@@ -551,6 +551,8 @@
   const checkMap = [
     ['chkBgMotionEnabled', 'bgMotionEnabled'],
     ['chkPetalsEnabled', 'petalsEnabled'],
+    ['chkButterflyEnabled', 'butterflyEnabled'],
+    ['chkSnowEnabled', 'snowEnabled'],
     ['chkSlideshowEnabled', 'slideshowEnabled'],
     ['chkMusicEnabled', 'musicEnabled'],
     ['chkCoverEnabled', 'coverEnabled'],
@@ -582,6 +584,8 @@
     if (fontEl) fontEl.value = state.khmerFont || "'Moul', serif";
     const partEl = document.getElementById('selParticleType');
     if (partEl) partEl.value = state.particleType || 'auto';
+    const schStyleEl = document.getElementById('selScheduleStyle');
+    if (schStyleEl) schStyleEl.value = state.scheduleStyle || 'center-icon';
     const dColors = state.dressCodeColors || ['#d4a64a', '#f3ccd5', '#f7f2e7', '#154d3c'];
     dColors.forEach((col, i) => {
       const el = document.getElementById(`inpDressColor${i}`);
@@ -842,6 +846,14 @@
       saveState();
       renderLivePreview();
     });
+    const schStyleSel = document.getElementById('selScheduleStyle');
+    if (schStyleSel) {
+      schStyleSel.addEventListener('change', (e) => {
+        state.scheduleStyle = e.target.value;
+        saveState();
+        renderLivePreview();
+      });
+    }
 
     // Dress Code 4 Color Pickers
     [0, 1, 2, 3].forEach((i) => {

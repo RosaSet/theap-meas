@@ -217,9 +217,84 @@
     return html;
   }
 
-  function renderDayCard(title, dateStr, items) {
+  function buildButterfliesHtml() {
+    const bSvg = `<svg viewBox="0 0 36 28" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.5 14C13 5 3 2 2 10c-.6 5 5 8 11 7-4 2-7 6-4 9 3 2.5 8-2 8.5-9.5z" fill-opacity="0.9"/>
+      <path d="M18.5 14C23 5 33 2 34 10c.6 5-5 8-11 7 4 2 7 6 4 9-3 2.5-8-2-8.5-9.5z" fill-opacity="0.9"/>
+      <rect x="17" y="8" width="2" height="13" rx="1"/>
+    </svg>`;
+    let html = '<div class="inv-butterflies-layer">';
+    for (let i = 0; i < 5; i++) {
+      const top = 12 + i * 17;
+      const delay = i * 2.4;
+      const duration = 11 + (i % 3) * 3;
+      html += `<div class="inv-butterfly" style="top:${top}%; left:-30px; animation-delay:${delay}s; animation-duration:${duration}s;">${bSvg}</div>`;
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function buildSnowHtml() {
+    let html = '<div class="inv-snow-layer">';
+    for (let i = 0; i < 22; i++) {
+      const left = (i * 4.7 + 1) % 98;
+      const size = 4 + (i % 4) * 2;
+      const delay = (i * 0.65) % 9;
+      const duration = 8 + (i % 5) * 2.2;
+      html += `<span class="inv-snowflake" style="left:${left}%; width:${size}px; height:${size}px; animation-delay:${delay}s; animation-duration:${duration}s;"></span>`;
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderDayCard(title, dateStr, items, scheduleStyle) {
     const list = items || [];
     if (list.length === 0) return '';
+    const style = scheduleStyle || 'center-icon';
+
+    let rowsHtml = '';
+    if (style === 'center-icon') {
+      rowsHtml = list
+        .map(
+          (item) => `
+          <div class="inv-ceremony-row">
+            <div class="inv-ceremony-time-col">${escapeHtml(item.time)}</div>
+            <div class="inv-ceremony-icon">${getCeremonyIconSvg(item.icon)}</div>
+            <div class="inv-ceremony-title-col">${escapeHtml(item.title)}</div>
+          </div>`
+        )
+        .join('');
+    } else if (style === 'zigzag') {
+      rowsHtml = list
+        .map((item, idx) => {
+          const isLeft = idx % 2 === 0;
+          const card = `<div class="inv-zz-box ${isLeft ? 'right-align' : 'left-align'}">
+            <div class="inv-ceremony-time">⏰ ${escapeHtml(item.time)}</div>
+            <div class="inv-ceremony-title">${escapeHtml(item.title)}</div>
+          </div>`;
+          return `
+          <div class="inv-ceremony-row">
+            <div>${isLeft ? card : ''}</div>
+            <div class="inv-ceremony-icon">${getCeremonyIconSvg(item.icon)}</div>
+            <div>${!isLeft ? card : ''}</div>
+          </div>`;
+        })
+        .join('');
+    } else {
+      rowsHtml = list
+        .map(
+          (item) => `
+          <div class="inv-ceremony-row">
+            <div class="inv-ceremony-icon">${getCeremonyIconSvg(item.icon)}</div>
+            <div class="inv-ceremony-info">
+              <div class="inv-ceremony-time">⏰ ${escapeHtml(item.time)}</div>
+              <div class="inv-ceremony-title">${escapeHtml(item.title)}</div>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
     return `
       <div class="inv-day-card">
         <div class="inv-day-header">
@@ -229,19 +304,8 @@
           </div>
           <span class="inv-day-count-badge">${list.length} កម្មវិធី</span>
         </div>
-        <div class="inv-ceremony-list">
-          ${list
-            .map(
-              (item) => `
-            <div class="inv-ceremony-row">
-              <div class="inv-ceremony-icon">${getCeremonyIconSvg(item.icon)}</div>
-              <div class="inv-ceremony-info">
-                <div class="inv-ceremony-time">⏰ ${escapeHtml(item.time)}</div>
-                <div class="inv-ceremony-title">${escapeHtml(item.title)}</div>
-              </div>
-            </div>`
-            )
-            .join('')}
+        <div class="inv-ceremony-list sch-${escapeHtml(style)}">
+          ${rowsHtml}
         </div>
       </div>
     `;
@@ -315,15 +379,18 @@
            <div style="font-size:11px;opacity:0.7;margin-top:4px;">Save The Date</div>
          </div>`;
 
+    const schStyle = data.scheduleStyle || 'center-icon';
     const day1Html = renderDayCard(
       data.day1Title || 'ថ្ងៃទី ១ ៖ ថ្ងៃចូលរោង',
       data.day1Date || '',
-      data.day1Schedule
+      data.day1Schedule,
+      schStyle
     );
     const day2Html = renderDayCard(
       data.day2Title || 'ថ្ងៃទី ២ ៖ ថ្ងៃសិរីមង្គល (ថ្ងៃការ)',
       data.day2Date || '',
-      data.day2Schedule
+      data.day2Schedule,
+      schStyle
     );
 
     const isWedding = evtType === 'wedding';
@@ -587,6 +654,34 @@
           </div>
           <button type="button" class="inv-open-btn js-open-invite">${t.openGateBtn}</button>
         </div>`;
+    } else if (envStyle === 'khmer-ribbon-scroll') {
+      coverInnerHtml = `
+        <div class="inv-cover-photo-bg" style="background-image:url('${escapeHtml(coverBgImgUrl)}');"></div>
+        <div class="inv-cover-vignette" style="background:linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.08) 38%, rgba(0,0,0,0.22) 66%, rgba(0,0,0,0.68) 100%);"></div>
+        <div class="khmer-plaque-cover">
+          <div class="khmer-plaque-top">
+            <h1 class="khmer-plaque-title">${escapeHtml(lang === 'en' ? data.titleEn : data.titleKm)}</h1>
+            <p class="khmer-plaque-couple">${escapeHtml(data.groomKm)} និង ${escapeHtml(data.brideKm)}</p>
+          </div>
+          <div class="khmer-plaque-bottom">
+            <div class="khmer-plaque-label">${t.inviteTo}</div>
+            <div class="khmer-golden-plaque">
+              ${escapeHtml(guestLabel)}
+              ${
+                invitedSeats > 0
+                  ? `<span class="khmer-plaque-seats">👥 ${lang === 'en' ? `Reserved for ${invitedSeats} Guests` : `អញ្ជើញចំនួន ${invitedSeats} នាក់`}</span>`
+                  : ''
+              }
+            </div>
+            <button type="button" class="khmer-scroll-pill-btn js-open-invite">
+              <span style="font-size:20px;">👆</span>
+              <div style="text-align:left;">
+                <strong>${lang === 'en' ? 'Tap to Open' : 'សូមចុច ឬអូសចុះក្រោម'}</strong>
+                <span>Scroll down</span>
+              </div>
+            </button>
+          </div>
+        </div>`;
     } else {
       coverInnerHtml = `
         <div class="inv-cover-photo-bg" style="background-image:url('${escapeHtml(coverBgImgUrl)}');"></div>
@@ -618,6 +713,8 @@
         <div class="inv-bg-layer ${data.bgMotionEnabled !== false ? 'animated' : ''}" style="background-image:url('${bgUrl}');"></div>
         ${patternClass ? `<div class="inv-pattern-layer ${patternClass}"></div>` : ''}
         ${data.petalsEnabled ? buildPetalsHtml(petalSymbol) : ''}
+        ${data.butterflyEnabled !== false ? buildButterfliesHtml() : ''}
+        ${data.snowEnabled !== false ? buildSnowHtml() : ''}
 
         ${showCover ? `<div class="inv-cover-screen js-cover-screen">${coverInnerHtml}</div>` : ''}
 
@@ -811,10 +908,10 @@
     const coverEl = container.querySelector('.js-cover-screen');
     const openBtn = container.querySelector('.js-open-invite');
     if (coverEl && openBtn) {
-      openBtn.addEventListener('click', () => {
+      const triggerOpen = () => {
         if (coverEl.classList.contains('opening')) return;
         coverEl.classList.add('opening');
-        const delayMs = envStyle === 'cinema-poster' ? 80 : 750;
+        const delayMs = envStyle === 'cinema-poster' || envStyle === 'khmer-ribbon-scroll' ? 80 : 750;
         setTimeout(() => {
           coverEl.classList.add('opened');
           if (rootEl) rootEl.classList.remove('cover-locked');
@@ -836,7 +933,17 @@
           const mBtn = container.querySelector('.js-music-toggle');
           if (mBtn) mBtn.classList.add('playing');
         }
-      });
+      };
+
+      openBtn.addEventListener('click', triggerOpen);
+      if (envStyle === 'khmer-ribbon-scroll') {
+        coverEl.addEventListener('wheel', (e) => { if (e.deltaY > 15) triggerOpen(); }, { passive: true });
+        let touchStartY = 0;
+        coverEl.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
+        coverEl.addEventListener('touchmove', (e) => {
+          if (touchStartY - e.touches[0].clientY > 35) triggerOpen();
+        }, { passive: true });
+      }
     }
 
     // Wire Quick-Jump Bottom Dock
