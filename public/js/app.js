@@ -611,6 +611,12 @@
         ? '✓ បាន Upload បទចម្រៀង MP3 ផ្ទាល់ខ្លួនរួចរាល់'
         : 'ចុចដើម្បី Upload បទចម្រៀង MP3 ផ្ទាល់ខ្លួន';
     }
+    const envLbl = document.getElementById('customEnvUploadLabel');
+    if (envLbl) {
+      envLbl.textContent = state.customEnvelopeImage
+        ? '✓ បាន Upload រូបស្រោមសំបុត្រផ្ទាល់ខ្លួនរួចរាល់'
+        : 'ចុចដើម្បី Upload រូបស្រោមសំបុត្រមកដាក់លើធៀបការ';
+    }
     updateEditorMapQr();
   }
 
@@ -780,6 +786,43 @@
     dz.addEventListener('drop', (e) => {
       handlePreWeddingFiles(e.dataTransfer.files);
     });
+
+    // Custom Envelope Image Upload
+    const customEnvInp = document.getElementById('inpCustomEnvelopeFile');
+    if (customEnvInp) {
+      customEnvInp.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          state.customEnvelopeImage = await uploadSinglePhotoToServer(file);
+        } catch {
+          state.customEnvelopeImage = await fileToDataUrl(file);
+        }
+        state.envelopeStyle = 'envelope-custom-image';
+        state.coverEnabled = true;
+        document.getElementById('chkCoverEnabled').checked = true;
+        saveState();
+        renderEnvelopeStylePicker();
+        const envLbl = document.getElementById('customEnvUploadLabel');
+        if (envLbl) envLbl.textContent = '✓ បាន Upload៖ ' + file.name;
+        skipCoverInEditor = false;
+        renderLivePreview();
+        skipCoverInEditor = true;
+        window.showToast('បានដាក់រូបស្រោមសំបុត្រផ្ទាល់ខ្លួនលើធៀបការរួចរាល់!');
+      });
+    }
+    const clearEnvBtn = document.getElementById('clearCustomEnvBtn');
+    if (clearEnvBtn) {
+      clearEnvBtn.addEventListener('click', () => {
+        state.customEnvelopeImage = '';
+        if (state.envelopeStyle === 'envelope-custom-image') state.envelopeStyle = 'envelope-vertical';
+        saveState();
+        renderEnvelopeStylePicker();
+        const envLbl = document.getElementById('customEnvUploadLabel');
+        if (envLbl) envLbl.textContent = 'ចុចដើម្បី Upload រូបស្រោមសំបុត្រមកដាក់លើធៀបការ';
+        renderLivePreview();
+      });
+    }
 
     // KHQR Upload
     document.getElementById('inpQrFile').addEventListener('change', async (e) => {

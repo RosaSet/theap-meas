@@ -725,6 +725,7 @@ window.DEFAULT_WEDDING_DATA = {
   customAccentColor: '',
   bgPresetId: 'royal-silk-gold',
   customBgPhoto: '',
+  customEnvelopeImage: '',
   customMusicUrl: '',
   videoUrl: '',
   loveStoryEnabled: true,

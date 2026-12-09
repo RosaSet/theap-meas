@@ -819,6 +819,24 @@
           </div>
           <div class="env-hint-caption">🧊 ចុចលើស្រោមកញ្ចក់ Vellum ដើម្បីបើកធៀប</div>
         </div>`;
+    } else if (envStyle === 'envelope-custom-image') {
+      const customEnvSrc = data.customEnvelopeImage || '/images/logo-theap-meas.jpg';
+      coverInnerHtml = `
+        <div class="inv-cover-photo-bg" style="background-image:url('${escapeHtml(coverBgImgUrl)}');"></div>
+        <div class="inv-cover-vignette"></div>
+        <div class="env-stage">
+          <div class="env-custom-img-wrap js-open-invite">
+            <div class="env-custom-img-card">
+              <img src="${escapeHtml(customEnvSrc)}" alt="Custom Wedding Envelope" />
+            </div>
+            <div class="inv-guest-box" style="width:100%;margin-bottom:16px;color:var(--t-cover-text);">
+              <div class="inv-guest-label">${t.inviteTo}</div>
+              <div class="inv-guest-name">${escapeHtml(guestLabel)}</div>
+              ${seatsBadgeHtml}
+            </div>
+            <button type="button" class="inv-open-btn">${t.openBtn}</button>
+          </div>
+        </div>`;
     } else if (envStyle === 'khmer-ribbon-scroll') {
       coverInnerHtml = `
         <div class="inv-cover-photo-bg" style="background-image:url('${escapeHtml(coverBgImgUrl)}');"></div>

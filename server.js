@@ -458,8 +458,10 @@ function sendInvitationHtmlWithOg(req, res, inv, guestName, seats) {
   const isCustomUrl = (u) => Boolean(u && !u.startsWith('data:') && u !== '/images/couple-portrait.jpg');
   const uploadedGallery = (inv && inv.galleryPhotos || []).find(isCustomUrl);
   let rawImg =
+    (inv && inv.envelopeStyle === 'envelope-custom-image' && isCustomUrl(inv.customEnvelopeImage) ? inv.customEnvelopeImage : '') ||
     (inv && isCustomUrl(inv.coverPhoto) ? inv.coverPhoto : '') ||
     uploadedGallery ||
+    (inv && isCustomUrl(inv.customEnvelopeImage) ? inv.customEnvelopeImage : '') ||
     (inv && isCustomUrl(inv.customBgPhoto) ? inv.customBgPhoto : '') ||
     (evtType === 'wedding' ? '/images/couple-portrait.jpg' : '/images/logo-theap-meas.jpg');
 

@@ -2234,3 +2234,35 @@
   pointer-events: none;
 }
 .inv-cover-screen.opening .env-vellum-wrap { transform: scale(1.08); opacity: 0; }
+
+/* 14. CUSTOM UPLOADED ENVELOPE IMAGE (រូបស្រោមសំបុត្រផ្ទាល់ខ្លួន) */
+.env-custom-img-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 332px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.6s ease, opacity 0.5s ease;
+}
+.env-custom-img-card {
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 22px 46px rgba(0, 0, 0, 0.55));
+  animation: floatGentle 4.5s ease-in-out infinite;
+}
+.env-custom-img-card img {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+  display: block;
+}
+.inv-cover-screen.opening .env-custom-img-wrap {
+  transform: scale(1.08) translateY(-20px);
+  opacity: 0;
+}
