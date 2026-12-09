@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Koulen&family=Moul&family=Moulpali&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=28" />
-  <link rel="stylesheet" href="/css/templates.css?v=28" />
+  <link rel="stylesheet" href="/css/styles.css?v=29" />
+  <link rel="stylesheet" href="/css/templates.css?v=29" />
 </head>
 <body>
   <!-- ================= TOP NAVIGATION ================= -->
@@ -32,7 +32,7 @@
           <span id="navEditorLabel">🔒 កែសម្រួល (Admin)</span>
         </button>
         <a class="nav-btn nav-btn-telegram" id="navTelegramOrderBtn" href="https://t.me/set_rosa" target="_blank" rel="noopener noreferrer">
-          <span>✈️ ទាក់ទងកម្ម៉ង់</span>
+          <img class="tg-icon-img" src="/images/telegram-icon.png" alt="Telegram" /><span>ទាក់ទងកម្ម៉ង់</span>
         </a>
         <button class="nav-btn nav-btn-accent" id="navPreviewGuestBtn">
           <span>👁 មើលជាភ្ញៀវ</span>
@@ -230,15 +230,15 @@
           </div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="btn-primary" id="footerTelegramBtn" href="https://t.me/set_rosa" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">✈️ ទាក់ទងកម្ម៉ង់តាម Telegram</a>
+          <a class="btn-primary" id="footerTelegramBtn" href="https://t.me/set_rosa" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;"><img class="tg-icon-img" src="/images/telegram-icon.png" alt="Telegram" />ទាក់ទងកម្ម៉ង់តាម Telegram</a>
           <button class="btn-outline" id="footerStartBtn" style="background:rgba(255,255,255,0.1);color:#fcecc4;border-color:rgba(252,236,196,0.35);">✨ មើលគម្រូទាំង ២៤</button>
         </div>
       </div>
     </footer>
 
     <!-- FLOATING TELEGRAM QUICK ORDER BUTTON -->
-    <a class="floating-tg-cta" id="floatingTelegramCta" href="https://t.me/set_rosa" target="_blank" rel="noopener noreferrer">
-      <span>✈️ ឆាតកម្ម៉ង់ធៀប</span>
+    <a class="floating-tg-cta" id="floatingTelegramCta" href="https://t.me/set_rosa" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;">
+      <img class="tg-icon-img" src="/images/telegram-icon.png" alt="Telegram" /><span>ឆាតកម្ម៉ង់ធៀប</span>
     </a>
   </main>
 
@@ -778,7 +778,7 @@
             💡 ធៀបការ រូបថត Pre-Wedding និងកម្មវិធីទាំងអស់ត្រូវបានរក្សាទុកដោយស្វ័យប្រវត្តិ!
           </p>
           <div class="share-quick-actions" style="gap:8px;">
-            <a class="btn-outline" id="sendSingleTelegramBtn" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">✈️ ផ្ញើតាម Telegram</a>
+            <a class="btn-outline" id="sendSingleTelegramBtn" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;"><img class="tg-icon-img" src="/images/telegram-icon.png" alt="Telegram" />ផ្ញើតាម Telegram</a>
             <button class="btn-primary" id="openGeneratedLinkBtn">👁 បើកសាកល្បង Link</button>
           </div>
         </div>
@@ -828,7 +828,7 @@
           <div class="order-cta-badge">សម្រាប់អតិថិជន (Order Digital Invitation)</div>
           <h4 id="orderModalTplTitle" style="margin:6px 0 6px;font-size:17px;">ចាប់អារម្មណ៍គម្រូធៀបដ៏ប្រណីតនេះមែនទេ?</h4>
           <p class="helper-text" style="margin:0 0 14px;">ទាក់ទងមកកាន់ក្រុមការងារ <strong>ធៀបមាស — Theap Meas</strong> តាម Telegram ដើម្បីរៀបចំធៀបការដ៏ប្រណីត និង Link ផ្ទាល់ខ្លួនជូនលោកអ្នកភ្លាមៗ!</p>
-          <a class="btn-primary btn-full" id="modalTelegramOrderBtn" href="https://t.me/set_rosa" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-align:center;text-decoration:none;">✈️ ទាក់ទងកម្ម៉ង់តាម Telegram ឥឡូវនេះ</a>
+          <a class="btn-primary btn-full" id="modalTelegramOrderBtn" href="https://t.me/set_rosa" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;"><img class="tg-icon-img" src="/images/telegram-icon.png" alt="Telegram" />ទាក់ទងកម្ម៉ង់តាម Telegram ឥឡូវនេះ</a>
         </div>
 
         <div class="form-divider" style="margin-top:20px;">🔐 ចូលប្រើប្រាស់សម្រាប់ម្ចាស់ហាង (Admin PIN)</div>
@@ -863,8 +863,8 @@
 
   <div id="toastNotification" class="toast hidden"></div>
 
-  <script src="/js/templates-data.js?v=28"></script>
-  <script src="/js/renderer.js?v=28"></script>
-  <script src="/js/app.js?v=28"></script>
+  <script src="/js/templates-data.js?v=29"></script>
+  <script src="/js/renderer.js?v=29"></script>
+  <script src="/js/app.js?v=29"></script>
 </body>
 </html>

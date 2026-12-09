@@ -1362,7 +1362,7 @@
               </div>
               <div class="bulk-row-actions">
                 <button type="button" class="btn-outline btn-sm js-bulk-copy" data-url="${url}">📋 ចម្លង</button>
-                <a class="btn-primary btn-sm" href="${tg}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">✈️ Telegram</a>
+                <a class="btn-primary btn-sm" href="${tg}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;"><img class="tg-icon-img" src="/images/telegram-icon.png" alt="Telegram" style="width:15px;height:15px;margin-right:4px;" />Telegram</a>
               </div>
             </div>`;
         })
