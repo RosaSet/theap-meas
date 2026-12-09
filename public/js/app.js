@@ -1036,7 +1036,8 @@
   function initEvents() {
     document.getElementById('brandHomeBtn').addEventListener('click', () => switchView('gallery'));
     document.getElementById('navGalleryBtn').addEventListener('click', () => switchView('gallery'));
-    document.getElementById('navEditorBtn').addEventListener('click', () => switchView('editor'));
+    const navEditorBtn = document.getElementById('navEditorBtn');
+    if (navEditorBtn) navEditorBtn.addEventListener('click', () => switchView('editor'));
     document.getElementById('navPreviewGuestBtn').addEventListener('click', () => openGuestOverlay(state, false));
     document.getElementById('backToGalleryBtn').addEventListener('click', () => switchView('gallery'));
 
