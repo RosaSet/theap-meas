@@ -9,6 +9,12 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = process.env.ADMIN_PIN || '1688';
 const TELEGRAM_URL = process.env.TELEGRAM_URL || 'https://t.me/set_rosa';
+
+// Optional Supabase Cloud Persistence (Free Tier)
+const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
+const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY || '';
+const USE_SUPABASE = Boolean(SUPABASE_URL && SUPABASE_KEY);
+
 const validAdminTokens = new Set();
 
 function requireAdmin(req, res, next) {
@@ -19,7 +25,7 @@ function requireAdmin(req, res, next) {
   return res.status(401).json({ error: 'Admin PIN required' });
 }
 
-// Ensure required directories exist
+// Local directories (fallback when Supabase env vars are not set)
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const UPLOADS_DIR = path.join(PUBLIC_DIR, 'uploads');
 const DATA_DIR = path.join(__dirname, 'data');
@@ -41,18 +47,11 @@ if (!fs.existsSync(SHORTLINKS_FILE)) {
 app.use(express.json({ limit: '25mb' }));
 app.use(express.static(PUBLIC_DIR));
 
-// Multer storage for Pre-Wedding, Cover, Background, and KHQR uploads
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, UPLOADS_DIR),
-  filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname || '.jpg').toLowerCase() || '.jpg';
-    const unique = `${Date.now()}-${crypto.randomBytes(4).toString('hex')}${ext}`;
-    cb(null, unique);
-  }
-});
+// Multer memory storage -> writes either to Supabase Storage or local public/uploads
+const memStorage = multer.memoryStorage();
 
 const upload = multer({
-  storage,
+  storage: memStorage,
   limits: { fileSize: 12 * 1024 * 1024 }, // 12MB per photo
   fileFilter: (_req, file, cb) => {
     if (file.mimetype && file.mimetype.startsWith('image/')) {
@@ -64,7 +63,7 @@ const upload = multer({
 });
 
 const uploadAudio = multer({
-  storage,
+  storage: memStorage,
   limits: { fileSize: 20 * 1024 * 1024 }, // 20MB per MP3
   fileFilter: (_req, file, cb) => {
     if (file.mimetype && file.mimetype.startsWith('audio/')) {
@@ -75,29 +74,95 @@ const uploadAudio = multer({
   }
 });
 
-// Helper functions for JSON persistence
-function readInvitations() {
+/* ================= STORAGE & DATABASE ADAPTERS ================= */
+function sbHeaders(extra = {}) {
+  return Object.assign(
+    {
+      apikey: SUPABASE_KEY,
+      Authorization: `Bearer ${SUPABASE_KEY}`
+    },
+    extra
+  );
+}
+
+async function saveUploadedFile(file) {
+  const ext = path.extname(file.originalname || '.jpg').toLowerCase() || '.jpg';
+  const filename = `${Date.now()}-${crypto.randomBytes(4).toString('hex')}${ext}`;
+
+  if (USE_SUPABASE) {
+    const uploadUrl = `${SUPABASE_URL}/storage/v1/object/uploads/${filename}`;
+    const res = await fetch(uploadUrl, {
+      method: 'POST',
+      headers: sbHeaders({
+        'Content-Type': file.mimetype || 'application/octet-stream',
+        'x-upsert': 'true'
+      }),
+      body: file.buffer
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`Supabase Storage upload failed: ${txt}`);
+    }
+    return {
+      url: `${SUPABASE_URL}/storage/v1/object/public/uploads/${filename}`,
+      filename
+    };
+  }
+
+  fs.writeFileSync(path.join(UPLOADS_DIR, filename), file.buffer);
+  return { url: `/uploads/${filename}`, filename };
+}
+
+function readLocalJson(filePath) {
   try {
-    return JSON.parse(fs.readFileSync(INVITATIONS_FILE, 'utf8'));
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
   } catch {
     return {};
   }
 }
 
-function writeInvitations(data) {
-  fs.writeFileSync(INVITATIONS_FILE, JSON.stringify(data, null, 2), 'utf8');
+function writeLocalJson(filePath, data) {
+  fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8');
 }
 
-function readShortLinks() {
-  try {
-    return JSON.parse(fs.readFileSync(SHORTLINKS_FILE, 'utf8'));
-  } catch {
-    return {};
+async function getInvitationById(id) {
+  if (USE_SUPABASE) {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/invitations?id=eq.${encodeURIComponent(id)}&select=data`,
+      { headers: sbHeaders() }
+    );
+    if (!res.ok) return null;
+    const rows = await res.json();
+    return rows && rows[0] ? rows[0].data : null;
   }
+  const store = readLocalJson(INVITATIONS_FILE);
+  return store[id] || null;
 }
 
-function writeShortLinks(data) {
-  fs.writeFileSync(SHORTLINKS_FILE, JSON.stringify(data, null, 2), 'utf8');
+async function upsertInvitation(id, invObj) {
+  if (USE_SUPABASE) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/invitations`, {
+      method: 'POST',
+      headers: sbHeaders({
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates'
+      }),
+      body: JSON.stringify({
+        id,
+        data: invObj,
+        updated_at: new Date().toISOString()
+      })
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      throw new Error(`Supabase save invitation failed: ${txt}`);
+    }
+    return invObj;
+  }
+  const store = readLocalJson(INVITATIONS_FILE);
+  store[id] = invObj;
+  writeLocalJson(INVITATIONS_FILE, store);
+  return invObj;
 }
 
 function generateShortCode() {
@@ -109,19 +174,95 @@ function generateShortCode() {
   return out;
 }
 
-// ================= API ROUTES =================
+async function createOrGetShortLink(inviteId, guestName, seats) {
+  const cleanGuest = String(guestName || '').trim();
+  const cleanSeats = Number(seats || 0);
 
-// Health check
+  if (USE_SUPABASE) {
+    // Check if an identical short link already exists
+    const findUrl =
+      `${SUPABASE_URL}/rest/v1/shortlinks?invite_id=eq.${encodeURIComponent(inviteId)}` +
+      `&guest_name=eq.${encodeURIComponent(cleanGuest)}&seats=eq.${cleanSeats}&select=code&limit=1`;
+    const findRes = await fetch(findUrl, { headers: sbHeaders() });
+    if (findRes.ok) {
+      const existing = await findRes.json();
+      if (existing && existing[0] && existing[0].code) {
+        return existing[0].code;
+      }
+    }
+
+    const code = generateShortCode();
+    const insRes = await fetch(`${SUPABASE_URL}/rest/v1/shortlinks`, {
+      method: 'POST',
+      headers: sbHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({
+        code,
+        invite_id: inviteId,
+        guest_name: cleanGuest,
+        seats: cleanSeats
+      })
+    });
+    if (!insRes.ok) {
+      const txt = await insRes.text();
+      throw new Error(`Supabase shortlink failed: ${txt}`);
+    }
+    return code;
+  }
+
+  const links = readLocalJson(SHORTLINKS_FILE);
+  const existingCode = Object.keys(links).find(
+    (c) =>
+      links[c].inviteId === inviteId &&
+      links[c].guestName === cleanGuest &&
+      Number(links[c].seats || 0) === cleanSeats
+  );
+  if (existingCode) return existingCode;
+
+  let code = generateShortCode();
+  while (links[code]) code = generateShortCode();
+  links[code] = {
+    inviteId,
+    guestName: cleanGuest,
+    seats: cleanSeats,
+    createdAt: new Date().toISOString()
+  };
+  writeLocalJson(SHORTLINKS_FILE, links);
+  return code;
+}
+
+async function getShortLinkByCode(code) {
+  if (USE_SUPABASE) {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/shortlinks?code=eq.${encodeURIComponent(code)}&select=*`,
+      { headers: sbHeaders() }
+    );
+    if (!res.ok) return null;
+    const rows = await res.json();
+    if (!rows || !rows[0]) return null;
+    return {
+      inviteId: rows[0].invite_id,
+      guestName: rows[0].guest_name || '',
+      seats: Number(rows[0].seats || 0)
+    };
+  }
+  const links = readLocalJson(SHORTLINKS_FILE);
+  return links[code] || null;
+}
+
+/* ================= API ROUTES ================= */
+
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, service: 'Theap Meas Digital Invitation API' });
+  res.json({
+    ok: true,
+    service: 'Theap Meas Digital Invitation API',
+    storage: USE_SUPABASE ? 'supabase' : 'local'
+  });
 });
 
-// Public shop config (Telegram contact link)
 app.get('/api/shop-config', (_req, res) => {
   res.json({ ok: true, telegramUrl: TELEGRAM_URL });
 });
 
-// Admin PIN login
 app.post('/api/admin/login', (req, res) => {
   const pin = String((req.body && req.body.pin) || '').trim();
   if (pin !== ADMIN_PIN) {
@@ -132,13 +273,11 @@ app.post('/api/admin/login', (req, res) => {
   res.json({ ok: true, token });
 });
 
-// Verify existing admin token
 app.get('/api/admin/verify', (req, res) => {
   const token = req.headers['x-admin-token'];
   res.json({ ok: Boolean(token && validAdminTokens.has(token)) });
 });
 
-// Detect LAN IP so QR codes & links work on phones on the same Wi-Fi
 app.get('/api/network-info', (_req, res) => {
   const nets = os.networkInterfaces();
   let lanIp = '';
@@ -160,143 +299,123 @@ app.get('/api/network-info', (_req, res) => {
 });
 
 // Upload single photo (cover, background, khqr) — Admin only
-app.post('/api/upload/single', requireAdmin, upload.single('photo'), (req, res) => {
-  if (!req.file) {
-    return res.status(400).json({ error: 'No image file uploaded' });
+app.post('/api/upload/single', requireAdmin, upload.single('photo'), async (req, res, next) => {
+  try {
+    if (!req.file) return res.status(400).json({ error: 'No image file uploaded' });
+    const saved = await saveUploadedFile(req.file);
+    res.json({ ok: true, ...saved });
+  } catch (err) {
+    next(err);
   }
-  res.json({
-    ok: true,
-    url: `/uploads/${req.file.filename}`,
-    filename: req.file.filename
-  });
 });
 
 // Upload multiple Pre-Wedding photos — Admin only
-app.post('/api/upload/prewedding', requireAdmin, upload.array('photos', 12), (req, res) => {
-  if (!req.files || req.files.length === 0) {
-    return res.status(400).json({ error: 'No photos uploaded' });
+app.post('/api/upload/prewedding', requireAdmin, upload.array('photos', 12), async (req, res, next) => {
+  try {
+    if (!req.files || req.files.length === 0) {
+      return res.status(400).json({ error: 'No photos uploaded' });
+    }
+    const photos = await Promise.all(req.files.map(saveUploadedFile));
+    res.json({ ok: true, photos });
+  } catch (err) {
+    next(err);
   }
-  const urls = req.files.map((f) => ({
-    url: `/uploads/${f.filename}`,
-    filename: f.filename
-  }));
-  res.json({ ok: true, photos: urls });
 });
 
 // Upload custom MP3 background music — Admin only
-app.post('/api/upload/audio', requireAdmin, uploadAudio.single('audio'), (req, res) => {
-  if (!req.file) {
-    return res.status(400).json({ error: 'No audio file uploaded' });
+app.post('/api/upload/audio', requireAdmin, uploadAudio.single('audio'), async (req, res, next) => {
+  try {
+    if (!req.file) return res.status(400).json({ error: 'No audio file uploaded' });
+    const saved = await saveUploadedFile(req.file);
+    res.json({ ok: true, ...saved });
+  } catch (err) {
+    next(err);
   }
-  res.json({
-    ok: true,
-    url: `/uploads/${req.file.filename}`,
-    filename: req.file.filename
-  });
 });
 
-// Save or update an invitation and return a shareable ID — Admin only
-app.post('/api/invitations', requireAdmin, (req, res) => {
-  const payload = req.body;
-  if (!payload || typeof payload !== 'object') {
-    return res.status(400).json({ error: 'Invalid invitation data' });
+// Save or update an invitation — Admin only
+app.post('/api/invitations', requireAdmin, async (req, res, next) => {
+  try {
+    const payload = req.body;
+    if (!payload || typeof payload !== 'object') {
+      return res.status(400).json({ error: 'Invalid invitation data' });
+    }
+    const id = payload.id || crypto.randomBytes(4).toString('hex');
+    const invObj = {
+      ...payload,
+      id,
+      updatedAt: new Date().toISOString()
+    };
+    await upsertInvitation(id, invObj);
+    res.json({ ok: true, id, sharePath: `/invite/${id}` });
+  } catch (err) {
+    next(err);
   }
-  const store = readInvitations();
-  const id = payload.id || crypto.randomBytes(4).toString('hex');
-  store[id] = {
-    ...payload,
-    id,
-    updatedAt: new Date().toISOString()
-  };
-  writeInvitations(store);
-  res.json({ ok: true, id, sharePath: `/invite/${id}` });
 });
 
 // Retrieve saved invitation by ID
-app.get('/api/invitations/:id', (req, res) => {
-  const store = readInvitations();
-  const inv = store[req.params.id];
-  if (!inv) {
-    return res.status(404).json({ error: 'Invitation not found' });
+app.get('/api/invitations/:id', async (req, res, next) => {
+  try {
+    const inv = await getInvitationById(req.params.id);
+    if (!inv) return res.status(404).json({ error: 'Invitation not found' });
+    res.json({ ok: true, invitation: inv });
+  } catch (err) {
+    next(err);
   }
-  res.json({ ok: true, invitation: inv });
 });
 
-// Submit RSVP / Wedding Wish for a saved invitation
-app.post('/api/invitations/:id/rsvp', (req, res) => {
-  const store = readInvitations();
-  const inv = store[req.params.id];
-  if (!inv) {
-    return res.status(404).json({ error: 'Invitation not found' });
+// Submit RSVP / Wedding Wish (public for guests)
+app.post('/api/invitations/:id/rsvp', async (req, res, next) => {
+  try {
+    const inv = await getInvitationById(req.params.id);
+    if (!inv) return res.status(404).json({ error: 'Invitation not found' });
+    const { name, status, guests, message } = req.body || {};
+    if (!name || !message) {
+      return res.status(400).json({ error: 'Name and message are required' });
+    }
+    const newWish = {
+      name: String(name).trim(),
+      status: String(status || 'ចូលរួម'),
+      guests: Number(guests || 1),
+      message: String(message).trim(),
+      createdAt: new Date().toISOString()
+    };
+    inv.wishes = [newWish, ...(inv.wishes || [])];
+    await upsertInvitation(req.params.id, inv);
+    res.json({ ok: true, wish: newWish, wishes: inv.wishes });
+  } catch (err) {
+    next(err);
   }
-  const { name, status, guests, message } = req.body || {};
-  if (!name || !message) {
-    return res.status(400).json({ error: 'Name and message are required' });
-  }
-  const newWish = {
-    name: String(name).trim(),
-    status: String(status || 'ចូលរួម'),
-    guests: Number(guests || 1),
-    message: String(message).trim(),
-    createdAt: new Date().toISOString()
-  };
-  inv.wishes = [newWish, ...(inv.wishes || [])];
-  writeInvitations(store);
-  res.json({ ok: true, wish: newWish, wishes: inv.wishes });
 });
 
-// Create a short link /i/<code> for a specific guest & seat count — Admin only
-app.post('/api/shortlinks', requireAdmin, (req, res) => {
-  const { inviteId, guestName, seats } = req.body || {};
-  if (!inviteId) {
-    return res.status(400).json({ error: 'inviteId is required' });
+// Create a short link /i/<code> — Admin only
+app.post('/api/shortlinks', requireAdmin, async (req, res, next) => {
+  try {
+    const { inviteId, guestName, seats } = req.body || {};
+    if (!inviteId) return res.status(400).json({ error: 'inviteId is required' });
+    const code = await createOrGetShortLink(inviteId, guestName, seats);
+    res.json({ ok: true, code, shortPath: `/i/${code}` });
+  } catch (err) {
+    next(err);
   }
-  const links = readShortLinks();
-  const cleanGuest = String(guestName || '').trim();
-  const cleanSeats = Number(seats || 0);
-
-  // Reuse existing short code if exact same invite + guest + seats
-  const existingCode = Object.keys(links).find(
-    (c) =>
-      links[c].inviteId === inviteId &&
-      links[c].guestName === cleanGuest &&
-      Number(links[c].seats || 0) === cleanSeats
-  );
-  if (existingCode) {
-    return res.json({ ok: true, code: existingCode, shortPath: `/i/${existingCode}` });
-  }
-
-  let code = generateShortCode();
-  while (links[code]) code = generateShortCode();
-
-  links[code] = {
-    inviteId,
-    guestName: cleanGuest,
-    seats: cleanSeats,
-    createdAt: new Date().toISOString()
-  };
-  writeShortLinks(links);
-  res.json({ ok: true, code, shortPath: `/i/${code}` });
 });
 
-// Resolve a short link code to its invitation + guest metadata
-app.get('/api/shortlinks/:code', (req, res) => {
-  const links = readShortLinks();
-  const entry = links[req.params.code];
-  if (!entry) {
-    return res.status(404).json({ error: 'Short link not found' });
+// Resolve a short link code (public for guests)
+app.get('/api/shortlinks/:code', async (req, res, next) => {
+  try {
+    const entry = await getShortLinkByCode(req.params.code);
+    if (!entry) return res.status(404).json({ error: 'Short link not found' });
+    const inv = await getInvitationById(entry.inviteId);
+    if (!inv) return res.status(404).json({ error: 'Invitation not found' });
+    res.json({
+      ok: true,
+      invitation: inv,
+      guestName: entry.guestName,
+      seats: entry.seats || 0
+    });
+  } catch (err) {
+    next(err);
   }
-  const store = readInvitations();
-  const inv = store[entry.inviteId];
-  if (!inv) {
-    return res.status(404).json({ error: 'Invitation not found' });
-  }
-  res.json({
-    ok: true,
-    invitation: inv,
-    guestName: entry.guestName,
-    seats: entry.seats || 0
-  });
 });
 
 // Serve frontend for shareable /invite/:id and short /i/:code links
@@ -315,5 +434,9 @@ app.use((err, _req, res, _next) => {
 });
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`✦ Theap Meas Digital Invitation Server running at http://localhost:${PORT}`);
+  console.log(
+    `✦ Theap Meas Digital Invitation Server running at http://localhost:${PORT} (storage: ${
+      USE_SUPABASE ? 'Supabase Cloud' : 'Local Disk'
+    })`
+  );
 });
