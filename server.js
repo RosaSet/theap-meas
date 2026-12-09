@@ -418,13 +418,91 @@ app.get('/api/shortlinks/:code', async (req, res, next) => {
   }
 });
 
-// Serve frontend for shareable /invite/:id and short /i/:code links
-app.get('/invite/:id', (_req, res) => {
-  res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+function escapeHtmlAttr(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function sendInvitationHtmlWithOg(req, res, inv, guestName, seats) {
+  const indexPath = path.join(PUBLIC_DIR, 'index.html');
+  let html = fs.readFileSync(indexPath, 'utf8');
+
+  const proto = (req.headers['x-forwarded-proto'] || req.protocol || 'https').split(',')[0].trim();
+  const host = req.headers['x-forwarded-host'] || req.get('host');
+  const origin = `${proto}://${host}`;
+  const fullUrl = `${origin}${req.originalUrl}`;
+
+  const siteName = 'ធៀបមាស — Theap Meas';
+  const titleKm = (inv && inv.titleKm) || 'សិរីសួស្ដីអាពាហ៍ពិពាហ៍';
+  const groom = (inv && inv.groomKm) || '';
+  const bride = (inv && inv.brideKm) || '';
+  const ogTitle = groom && bride ? `${titleKm} • ${groom} & ${bride}` : titleKm;
+
+  const cleanGuest = String(guestName || (inv && inv.guestName) || 'ភ្ញៀវកិត្តិយស').trim();
+  const seatNote = Number(seats || 0) > 0 ? ` (អញ្ជើញចំនួន ${seats} នាក់)` : '';
+  const dateNote = inv && inv.dateDisplayKm ? ` • ${inv.dateDisplayKm}` : '';
+  const ogDesc = `សូមគោរពអញ្ជើញ ${cleanGuest}${seatNote}${dateNote}`;
+
+  const evtType = (inv && inv.eventType) || 'wedding';
+  let rawImg =
+    (inv && inv.coverPhoto) ||
+    (inv && inv.galleryPhotos && inv.galleryPhotos[0]) ||
+    (evtType === 'wedding' ? '/images/couple-portrait.jpg' : '/images/logo-theap-meas.jpg');
+
+  // Data URLs cannot be used as og:image by Telegram/Messenger -> fallback cleanly
+  if (!rawImg || rawImg.startsWith('data:')) {
+    rawImg = evtType === 'wedding' ? '/images/couple-portrait.jpg' : '/images/logo-theap-meas.jpg';
+  }
+  const ogImage = /^https?:\/\//i.test(rawImg)
+    ? rawImg
+    : `${origin}${rawImg.startsWith('/') ? '' : '/'}${rawImg}`;
+
+  const ogBlock = `
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="${escapeHtmlAttr(siteName)}" />
+  <meta property="og:title" content="${escapeHtmlAttr(ogTitle)}" />
+  <meta property="og:description" content="${escapeHtmlAttr(ogDesc)}" />
+  <meta property="og:image" content="${escapeHtmlAttr(ogImage)}" />
+  <meta property="og:url" content="${escapeHtmlAttr(fullUrl)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtmlAttr(ogTitle)}" />
+  <meta name="twitter:description" content="${escapeHtmlAttr(ogDesc)}" />
+  <meta name="twitter:image" content="${escapeHtmlAttr(ogImage)}" />`;
+
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtmlAttr(ogTitle)}</title>${ogBlock}`);
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(html);
+}
+
+// Serve frontend with dynamic Open Graph preview cards for Telegram / Messenger / Facebook
+app.get('/invite/:id', async (req, res) => {
+  try {
+    const inv = await getInvitationById(req.params.id);
+    const guest = req.query.guest || (inv && inv.guestName) || '';
+    const seats = Number(req.query.seats || 0);
+    return sendInvitationHtmlWithOg(req, res, inv, guest, seats);
+  } catch {
+    return res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  }
 });
 
-app.get('/i/:code', (_req, res) => {
-  res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+app.get('/i/:code', async (req, res) => {
+  try {
+    const entry = await getShortLinkByCode(req.params.code);
+    const inv = entry ? await getInvitationById(entry.inviteId) : null;
+    return sendInvitationHtmlWithOg(
+      req,
+      res,
+      inv,
+      entry ? entry.guestName : '',
+      entry ? entry.seats : 0
+    );
+  } catch {
+    return res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  }
 });
 
 // Error handler
