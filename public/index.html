@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Koulen&family=Moul&family=Moulpali&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=23" />
-  <link rel="stylesheet" href="/css/templates.css?v=23" />
+  <link rel="stylesheet" href="/css/styles.css?v=24" />
+  <link rel="stylesheet" href="/css/templates.css?v=24" />
 </head>
 <body>
   <!-- ================= TOP NAVIGATION ================= -->
@@ -26,13 +26,16 @@
 
       <nav class="header-nav">
         <button class="nav-btn active" data-view="gallery" id="navGalleryBtn">
-          <span>ឃ្លាំងគម្រូធៀបការ</span>
+          <span>ឃ្លាំងគម្រូធៀប</span>
         </button>
         <button class="nav-btn" data-view="editor" id="navEditorBtn">
-          <span>កែសម្រួលធៀបការ</span>
+          <span id="navEditorLabel">🔒 កែសម្រួល (Admin)</span>
         </button>
+        <a class="nav-btn nav-btn-telegram" id="navTelegramOrderBtn" href="https://t.me/theapmeas" target="_blank" rel="noopener noreferrer">
+          <span>✈️ ទាក់ទងកម្ម៉ង់</span>
+        </a>
         <button class="nav-btn nav-btn-accent" id="navPreviewGuestBtn">
-          <span>👁 មើលជាភ្ញៀវ (Preview)</span>
+          <span>👁 មើលជាភ្ញៀវ</span>
         </button>
       </nav>
     </div>
@@ -196,7 +199,10 @@
             <p class="footer-tagline">វេទិកាបង្កើតធៀបការឌីជីថល ពិធីភ្ជាប់ពាក្យ ឡើងគេហដ្ឋានថ្មី និងខួបកំណើតដ៏ប្រណីត។</p>
           </div>
         </div>
-        <button class="btn-primary" id="footerStartBtn">✨ ចាប់ផ្តើមបង្កើតធៀបការឥឡូវនេះ</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-primary" id="footerTelegramBtn" href="https://t.me/theapmeas" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">✈️ ទាក់ទងកម្ម៉ង់តាម Telegram</a>
+          <button class="btn-outline" id="footerStartBtn" style="background:rgba(255,255,255,0.1);color:#fcecc4;border-color:rgba(252,236,196,0.35);">✨ មើលគម្រូទាំង ២៤</button>
+        </div>
       </div>
     </footer>
   </main>
@@ -721,10 +727,35 @@
     </div>
   </div>
 
+  <!-- ================= ADMIN PIN & TELEGRAM ORDER MODAL ================= -->
+  <div id="adminLockModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>✨ ធៀបមាស — កម្ម៉ង់ធ្វើធៀប / Admin</h3>
+        <button class="modal-close" id="closeAdminModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="order-cta-box">
+          <div class="order-cta-badge">សម្រាប់អតិថិជន (Order Digital Invitation)</div>
+          <h4 id="orderModalTplTitle" style="margin:6px 0 6px;font-size:17px;">ចាប់អារម្មណ៍គម្រូធៀបដ៏ប្រណីតនេះមែនទេ?</h4>
+          <p class="helper-text" style="margin:0 0 14px;">ទាក់ទងមកកាន់ក្រុមការងារ <strong>ធៀបមាស — Theap Meas</strong> តាម Telegram ដើម្បីរៀបចំធៀបការដ៏ប្រណីត និង Link ផ្ទាល់ខ្លួនជូនលោកអ្នកភ្លាមៗ!</p>
+          <a class="btn-primary btn-full" id="modalTelegramOrderBtn" href="https://t.me/theapmeas" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-align:center;text-decoration:none;">✈️ ទាក់ទងកម្ម៉ង់តាម Telegram ឥឡូវនេះ</a>
+        </div>
+
+        <div class="form-divider" style="margin-top:20px;">🔐 ចូលប្រើប្រាស់សម្រាប់ម្ចាស់ហាង (Admin PIN)</div>
+        <form id="adminPinForm" class="copy-row">
+          <input type="password" id="adminPinInput" placeholder="បញ្ចូលលេខសម្ងាត់ Admin PIN..." autocomplete="off" required />
+          <button type="submit" class="btn-outline">🔓 បើកសោ</button>
+        </form>
+        <p id="adminPinError" class="helper-text" style="color:#b91c1c;margin-top:6px;"></p>
+      </div>
+    </div>
+  </div>
+
   <div id="toastNotification" class="toast hidden"></div>
 
-  <script src="/js/templates-data.js?v=23"></script>
-  <script src="/js/renderer.js?v=23"></script>
-  <script src="/js/app.js?v=23"></script>
+  <script src="/js/templates-data.js?v=24"></script>
+  <script src="/js/renderer.js?v=24"></script>
+  <script src="/js/app.js?v=24"></script>
 </body>
 </html>

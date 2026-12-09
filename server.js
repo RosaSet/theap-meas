@@ -7,6 +7,17 @@ const os = require('os');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const ADMIN_PIN = process.env.ADMIN_PIN || '1688';
+const TELEGRAM_URL = process.env.TELEGRAM_URL || 'https://t.me/theapmeas';
+const validAdminTokens = new Set();
+
+function requireAdmin(req, res, next) {
+  const token = req.headers['x-admin-token'];
+  if (token && validAdminTokens.has(token)) {
+    return next();
+  }
+  return res.status(401).json({ error: 'Admin PIN required' });
+}
 
 // Ensure required directories exist
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -105,6 +116,28 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true, service: 'Theap Meas Digital Invitation API' });
 });
 
+// Public shop config (Telegram contact link)
+app.get('/api/shop-config', (_req, res) => {
+  res.json({ ok: true, telegramUrl: TELEGRAM_URL });
+});
+
+// Admin PIN login
+app.post('/api/admin/login', (req, res) => {
+  const pin = String((req.body && req.body.pin) || '').trim();
+  if (pin !== ADMIN_PIN) {
+    return res.status(401).json({ ok: false, error: 'លេខសម្ងាត់ PIN មិនត្រឹមត្រូវទេ!' });
+  }
+  const token = crypto.randomBytes(18).toString('hex');
+  validAdminTokens.add(token);
+  res.json({ ok: true, token });
+});
+
+// Verify existing admin token
+app.get('/api/admin/verify', (req, res) => {
+  const token = req.headers['x-admin-token'];
+  res.json({ ok: Boolean(token && validAdminTokens.has(token)) });
+});
+
 // Detect LAN IP so QR codes & links work on phones on the same Wi-Fi
 app.get('/api/network-info', (_req, res) => {
   const nets = os.networkInterfaces();
@@ -126,8 +159,8 @@ app.get('/api/network-info', (_req, res) => {
   });
 });
 
-// Upload single photo (cover, background, khqr)
-app.post('/api/upload/single', upload.single('photo'), (req, res) => {
+// Upload single photo (cover, background, khqr) — Admin only
+app.post('/api/upload/single', requireAdmin, upload.single('photo'), (req, res) => {
   if (!req.file) {
     return res.status(400).json({ error: 'No image file uploaded' });
   }
@@ -138,8 +171,8 @@ app.post('/api/upload/single', upload.single('photo'), (req, res) => {
   });
 });
 
-// Upload multiple Pre-Wedding photos
-app.post('/api/upload/prewedding', upload.array('photos', 12), (req, res) => {
+// Upload multiple Pre-Wedding photos — Admin only
+app.post('/api/upload/prewedding', requireAdmin, upload.array('photos', 12), (req, res) => {
   if (!req.files || req.files.length === 0) {
     return res.status(400).json({ error: 'No photos uploaded' });
   }
@@ -150,8 +183,8 @@ app.post('/api/upload/prewedding', upload.array('photos', 12), (req, res) => {
   res.json({ ok: true, photos: urls });
 });
 
-// Upload custom MP3 background music
-app.post('/api/upload/audio', uploadAudio.single('audio'), (req, res) => {
+// Upload custom MP3 background music — Admin only
+app.post('/api/upload/audio', requireAdmin, uploadAudio.single('audio'), (req, res) => {
   if (!req.file) {
     return res.status(400).json({ error: 'No audio file uploaded' });
   }
@@ -162,8 +195,8 @@ app.post('/api/upload/audio', uploadAudio.single('audio'), (req, res) => {
   });
 });
 
-// Save or update an invitation and return a shareable ID
-app.post('/api/invitations', (req, res) => {
+// Save or update an invitation and return a shareable ID — Admin only
+app.post('/api/invitations', requireAdmin, (req, res) => {
   const payload = req.body;
   if (!payload || typeof payload !== 'object') {
     return res.status(400).json({ error: 'Invalid invitation data' });
@@ -212,8 +245,8 @@ app.post('/api/invitations/:id/rsvp', (req, res) => {
   res.json({ ok: true, wish: newWish, wishes: inv.wishes });
 });
 
-// Create a short link /i/<code> for a specific guest & seat count
-app.post('/api/shortlinks', (req, res) => {
+// Create a short link /i/<code> for a specific guest & seat count — Admin only
+app.post('/api/shortlinks', requireAdmin, (req, res) => {
   const { inviteId, guestName, seats } = req.body || {};
   if (!inviteId) {
     return res.status(400).json({ error: 'inviteId is required' });

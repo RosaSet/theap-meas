@@ -11,6 +11,71 @@
   let lightboxPhotos = [];
   let lightboxIndex = 0;
   let shareOrigin = window.location.origin;
+  let adminToken = sessionStorage.getItem('theap_meas_admin_token') || '';
+  let isAdminUnlocked = false;
+  let shopTelegramUrl = 'https://t.me/theapmeas';
+  let pendingAdminAction = null;
+
+  function adminHeaders(extra = {}) {
+    return Object.assign({}, extra, adminToken ? { 'x-admin-token': adminToken } : {});
+  }
+
+  function updateAdminBadgeUI() {
+    const lbl = document.getElementById('navEditorLabel');
+    if (lbl) lbl.textContent = isAdminUnlocked ? '🔓 កែសម្រួល (Admin)' : '🔒 កែសម្រួល (Admin)';
+  }
+
+  function openAdminLockModal(tplName, onUnlocked) {
+    pendingAdminAction = onUnlocked || null;
+    const modal = document.getElementById('adminLockModal');
+    const titleEl = document.getElementById('orderModalTplTitle');
+    const tgBtn = document.getElementById('modalTelegramOrderBtn');
+    const errEl = document.getElementById('adminPinError');
+    const pinInp = document.getElementById('adminPinInput');
+    if (errEl) errEl.textContent = '';
+    if (pinInp) pinInp.value = '';
+    if (titleEl) {
+      titleEl.textContent = tplName
+        ? `ចាប់អារម្មណ៍គម្រូ «${tplName}» មែនទេ?`
+        : 'ចាប់អារម្មណ៍កម្ម៉ង់ធ្វើធៀបឌីជីថលមែនទេ?';
+    }
+    if (tgBtn) {
+      const msg = tplName
+        ? `សួស្តី! ខ្ញុំចាប់អារម្មណ៍កម្ម៉ង់ធៀបគម្រូ «${tplName}» ពីធៀបមាស 💐`
+        : 'សួស្តី! ខ្ញុំចាប់អារម្មណ៍កម្ម៉ង់ធ្វើធៀបឌីជីថលពីធៀបមាស 💐';
+      const base = shopTelegramUrl.replace(/\/$/, '');
+      tgBtn.href = `${base}?text=${encodeURIComponent(msg)}`;
+    }
+    if (modal) modal.classList.remove('hidden');
+  }
+
+  // Load shop Telegram config & verify any saved session token
+  fetch('/api/shop-config')
+    .then((r) => r.json())
+    .then((cfg) => {
+      if (cfg && cfg.telegramUrl) {
+        shopTelegramUrl = cfg.telegramUrl;
+        const navTg = document.getElementById('navTelegramOrderBtn');
+        const footTg = document.getElementById('footerTelegramBtn');
+        if (navTg) navTg.href = shopTelegramUrl;
+        if (footTg) footTg.href = shopTelegramUrl;
+      }
+    })
+    .catch(() => {});
+
+  if (adminToken) {
+    fetch('/api/admin/verify', { headers: adminHeaders() })
+      .then((r) => r.json())
+      .then((res) => {
+        isAdminUnlocked = Boolean(res && res.ok);
+        if (!isAdminUnlocked) {
+          adminToken = '';
+          sessionStorage.removeItem('theap_meas_admin_token');
+        }
+        updateAdminBadgeUI();
+      })
+      .catch(() => {});
+  }
 
   // If accessed via localhost, automatically fetch LAN IP so QR codes work on phones on same Wi-Fi
   if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(shareOrigin)) {
@@ -80,11 +145,11 @@
     } catch (e) {}
   }
 
-  /* ================= NODE.JS UPLOAD HELPERS ================= */
+  /* ================= UPLOAD HELPERS ================= */
   async function uploadSinglePhotoToServer(file) {
     const fd = new FormData();
     fd.append('photo', file);
-    const res = await fetch('/api/upload/single', { method: 'POST', body: fd });
+    const res = await fetch('/api/upload/single', { method: 'POST', headers: adminHeaders(), body: fd });
     if (!res.ok) throw new Error('Upload failed');
     const json = await res.json();
     return json.url;
@@ -93,7 +158,7 @@
   async function uploadPreWeddingPhotosToServer(files) {
     const fd = new FormData();
     files.forEach((f) => fd.append('photos', f));
-    const res = await fetch('/api/upload/prewedding', { method: 'POST', body: fd });
+    const res = await fetch('/api/upload/prewedding', { method: 'POST', headers: adminHeaders(), body: fd });
     if (!res.ok) throw new Error('Upload failed');
     const json = await res.json();
     return (json.photos || []).map((p) => p.url);
@@ -109,6 +174,10 @@
 
   /* ================= VIEW NAVIGATION ================= */
   function switchView(viewName) {
+    if (viewName === 'editor' && !isAdminUnlocked) {
+      openAdminLockModal('', () => switchView('editor'));
+      return;
+    }
     galleryView.classList.toggle('active', viewName === 'gallery');
     editorView.classList.toggle('active', viewName === 'editor');
     document.querySelectorAll('.nav-btn[data-view]').forEach((btn) => {
@@ -242,6 +311,14 @@
     templateGrid.querySelectorAll('.js-use-tpl').forEach((btn) => {
       btn.addEventListener('click', () => {
         const tpl = window.WEDDING_TEMPLATES.find((t) => t.id === btn.dataset.id);
+        if (!isAdminUnlocked) {
+          openAdminLockModal(tpl ? tpl.nameKm : '', () => {
+            applyTemplateAndEventPreset(tpl);
+            switchView('editor');
+            window.showToast('បានជ្រើសរើសគម្រូរួចរាល់!');
+          });
+          return;
+        }
         applyTemplateAndEventPreset(tpl);
         switchView('editor');
         window.showToast('បានជ្រើសរើសគម្រូរួចរាល់!');
@@ -711,7 +788,7 @@
       const fd = new FormData();
       fd.append('audio', file);
       try {
-        const res = await fetch('/api/upload/audio', { method: 'POST', body: fd });
+        const res = await fetch('/api/upload/audio', { method: 'POST', headers: adminHeaders(), body: fd });
         if (!res.ok) throw new Error('Audio upload failed');
         const json = await res.json();
         state.customMusicUrl = json.url;
@@ -793,7 +870,7 @@
   async function saveInvitationToServer() {
     const res = await fetch('/api/invitations', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: adminHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(state)
     });
     if (!res.ok) throw new Error('Save failed');
@@ -822,7 +899,7 @@
       try {
         const res = await fetch('/api/shortlinks', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: adminHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify({ inviteId: state.id, guestName: clean, seats: s })
         });
         if (res.ok) {
@@ -1213,6 +1290,50 @@
         });
       });
     });
+
+    // Admin Lock Modal & PIN Login
+    const adminModal = document.getElementById('adminLockModal');
+    const closeAdminBtn = document.getElementById('closeAdminModalBtn');
+    const adminPinForm = document.getElementById('adminPinForm');
+    if (closeAdminBtn && adminModal) {
+      closeAdminBtn.addEventListener('click', () => adminModal.classList.add('hidden'));
+      adminModal.addEventListener('click', (e) => {
+        if (e.target === adminModal) adminModal.classList.add('hidden');
+      });
+    }
+    if (adminPinForm) {
+      adminPinForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pin = (document.getElementById('adminPinInput').value || '').trim();
+        const errEl = document.getElementById('adminPinError');
+        errEl.textContent = '';
+        try {
+          const res = await fetch('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pin })
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok) {
+            errEl.textContent = json.error || 'លេខសម្ងាត់ PIN មិនត្រឹមត្រូវទេ!';
+            return;
+          }
+          adminToken = json.token;
+          isAdminUnlocked = true;
+          sessionStorage.setItem('theap_meas_admin_token', adminToken);
+          updateAdminBadgeUI();
+          adminModal.classList.add('hidden');
+          window.showToast('🔓 បានចូលជា Admin ជោគជ័យ!');
+          if (typeof pendingAdminAction === 'function') {
+            const fn = pendingAdminAction;
+            pendingAdminAction = null;
+            fn();
+          }
+        } catch (err) {
+          errEl.textContent = 'មានបញ្ហាក្នុងការភ្ជាប់!';
+        }
+      });
+    }
 
     // Export RSVP CSV (UTF-8 BOM so Khmer opens cleanly in Excel!)
     document.getElementById('exportRsvpCsvBtn').addEventListener('click', () => {
