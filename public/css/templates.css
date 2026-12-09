@@ -930,9 +930,10 @@
   left: 0;
   right: 0;
   height: 64%;
-  background: var(--t-hero-bg);
+  background: linear-gradient(175deg, rgba(255, 245, 215, 0.14) 0%, transparent 45%, rgba(0, 0, 0, 0.18) 100%), var(--t-hero-bg);
   clip-path: polygon(0 0, 50% 94%, 100% 0);
-  border-top: 1.5px solid var(--t-accent);
+  border-top: 2px solid var(--t-accent);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4));
   transform-origin: top center;
   transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1);
   z-index: 5;
@@ -1025,9 +1026,10 @@
   left: 0;
   right: 0;
   height: 44%;
-  background: var(--t-hero-bg);
+  background: linear-gradient(180deg, rgba(255, 245, 215, 0.14) 0%, transparent 50%, rgba(0, 0, 0, 0.2) 100%), var(--t-hero-bg);
   clip-path: polygon(0 0, 50% 96%, 100% 0);
-  border-top: 1.5px solid var(--t-accent);
+  border-top: 2px solid var(--t-accent);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.42));
   transform-origin: top center;
   transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1);
   z-index: 6;
@@ -2075,3 +2077,160 @@
   display: block;
 }
 .inv-cover-screen.opening .env-window-wrap { transform: scale(1.08); opacity: 0; }
+
+/* ==========================================================================
+   4 MORE ULTRA-LUXURY ENVELOPE MOULDS (10. TRI-FOLD, 11. KBACH, 12. BOTANICAL, 13. VELLUM)
+   ========================================================================== */
+
+/* 10. ROYAL TRI-FOLD GATEFOLD ENVELOPE (ស្រោមបត់ ៣ ផ្នែក 3D) */
+.env-trifold-wrap {
+  position: relative;
+  width: 288px;
+  height: 378px;
+  margin: 6px auto;
+  perspective: 1200px;
+  cursor: pointer;
+}
+.env-tf-inside {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: var(--t-surface-solid);
+  color: var(--t-primary);
+  border: 2px solid var(--t-accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.52);
+  z-index: 1;
+}
+.env-tf-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: linear-gradient(160deg, rgba(255, 244, 214, 0.1), rgba(0, 0, 0, 0.24)), var(--t-hero-bg);
+  border: 1.5px solid var(--t-accent);
+  transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+  z-index: 4;
+}
+.env-tf-door.left {
+  left: 0;
+  border-radius: 18px 0 0 18px;
+  transform-origin: left center;
+  box-shadow: inset -10px 0 22px rgba(0, 0, 0, 0.28);
+}
+.env-tf-door.right {
+  right: 0;
+  border-radius: 0 18px 18px 0;
+  transform-origin: right center;
+  box-shadow: inset 10px 0 22px rgba(0, 0, 0, 0.28);
+}
+.env-tf-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 54px;
+  background: rgba(10, 6, 6, 0.45);
+  border-top: 1px solid var(--t-accent);
+  border-bottom: 1px solid var(--t-accent);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--t-cover-text);
+  transition: opacity 0.35s ease;
+}
+.env-tf-seal {
+  position: absolute;
+  top: 26%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.inv-cover-screen.opening .env-tf-door.left { transform: rotateY(-148deg); }
+.inv-cover-screen.opening .env-tf-door.right { transform: rotateY(148deg); }
+.inv-cover-screen.opening .env-tf-seal,
+.inv-cover-screen.opening .env-tf-band { opacity: 0; }
+
+/* 11. ROYAL KHMER KBACH EMBOSSED ENVELOPE (ស្រោមក្បាច់ខ្មែរមាស) */
+.env-kbach-wrap {
+  position: relative;
+  width: 296px;
+  padding: 26px 20px 24px;
+  border-radius: 26px 26px 18px 18px;
+  background: radial-gradient(circle at 50% 18%, rgba(235, 190, 92, 0.2), transparent 55%), var(--t-hero-bg);
+  border: 2px solid var(--t-accent);
+  box-shadow: 0 28px 66px rgba(0, 0, 0, 0.58), inset 0 0 0 7px rgba(255, 240, 195, 0.08), inset 0 0 0 8.5px rgba(223, 174, 75, 0.45);
+  color: var(--t-cover-text);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.6s ease, opacity 0.5s ease;
+}
+.env-kbach-crown {
+  width: 148px;
+  height: 40px;
+  margin: 0 auto 8px;
+  color: var(--t-accent);
+  filter: drop-shadow(0 4px 12px rgba(223, 174, 75, 0.5));
+}
+.inv-cover-screen.opening .env-kbach-wrap { transform: scale(1.07); opacity: 0; }
+
+/* 12. BOTANICAL COTTON PAPER & WAX ENVELOPE (ស្រោមផ្កាក្រដាសកប្បាស) */
+.env-botanical-wrap {
+  position: relative;
+  width: 306px;
+  padding: 28px 22px 24px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #fffdf9 0%, #f5ece0 100%);
+  border: 1.5px solid #d4b68c;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.48), inset 0 0 0 8px rgba(212, 182, 140, 0.18);
+  color: #3a261c;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.6s ease, opacity 0.5s ease;
+}
+.env-botanical-band {
+  margin: 14px -22px;
+  padding: 12px 18px;
+  background: linear-gradient(90deg, rgba(201, 151, 56, 0.14), rgba(201, 151, 56, 0.26), rgba(201, 151, 56, 0.14));
+  border-top: 1px solid rgba(196, 147, 66, 0.48);
+  border-bottom: 1px solid rgba(196, 147, 66, 0.48);
+}
+.inv-cover-screen.opening .env-botanical-wrap { transform: translateY(-28px) scale(1.04); opacity: 0; }
+
+/* 13. FROSTED VELLUM GLASS ENVELOPE (ស្រោមកញ្ចក់ Vellum ទំនើប) */
+.env-vellum-wrap {
+  position: relative;
+  width: 298px;
+  padding: 30px 22px 26px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.48);
+  box-shadow: 0 28px 66px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.6s ease, opacity 0.5s ease;
+}
+.env-vellum-thread {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(255, 232, 165, 0.85), transparent);
+  pointer-events: none;
+}
+.inv-cover-screen.opening .env-vellum-wrap { transform: scale(1.08); opacity: 0; }

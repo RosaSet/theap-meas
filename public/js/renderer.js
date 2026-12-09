@@ -740,6 +740,85 @@
             <button type="button" class="inv-open-btn" style="padding:10px 24px;font-size:13px;">${t.openBtn}</button>
           </div>
         </div>`;
+    } else if (envStyle === 'envelope-tri-fold') {
+      coverInnerHtml = `
+        <div class="inv-cover-photo-bg" style="background-image:url('${escapeHtml(coverBgImgUrl)}');"></div>
+        <div class="inv-cover-vignette"></div>
+        <div class="env-stage">
+          <div class="env-trifold-wrap js-open-invite">
+            <div class="env-tf-inside">
+              <div style="font-family:var(--t-font-display);font-size:15px;margin-bottom:6px;">${escapeHtml(data.titleKm)}</div>
+              <div style="font-family:var(--t-font-display);font-size:16px;">${escapeHtml(data.groomKm)} &amp; ${escapeHtml(data.brideKm)}</div>
+            </div>
+            <div class="env-tf-door left"></div>
+            <div class="env-tf-door right"></div>
+            <div class="env-tf-seal">
+              <button type="button" class="env-wax-seal" aria-label="Open">${escapeHtml(monogram)}</button>
+            </div>
+            <div class="env-tf-band">
+              <div style="font-size:10px;opacity:0.85;">${t.inviteTo}</div>
+              <div style="font-size:14.5px;font-weight:700;">${escapeHtml(guestLabel)}</div>
+            </div>
+          </div>
+          <div class="env-hint-caption">🪅 ចុចលើត្រាមាស ដើម្បីបើកស្រោមបត់ ៣ ផ្នែក 3D</div>
+        </div>`;
+    } else if (envStyle === 'envelope-khmer-kbach') {
+      coverInnerHtml = `
+        <div class="inv-cover-photo-bg" style="background-image:url('${escapeHtml(coverBgImgUrl)}');"></div>
+        <div class="inv-cover-vignette"></div>
+        <div class="env-stage">
+          <div class="env-kbach-wrap js-open-invite">
+            <div class="inv-corner tl">${window.INV_SVGS.corner}</div>
+            <div class="inv-corner tr">${window.INV_SVGS.corner}</div>
+            <div class="inv-corner bl">${window.INV_SVGS.corner}</div>
+            <div class="inv-corner br">${window.INV_SVGS.corner}</div>
+            <div class="env-kbach-crown">${window.INV_SVGS.topFlourish}</div>
+            <div style="font-family:var(--t-font-display);font-size:17px;color:var(--t-accent);margin-bottom:4px;">${escapeHtml(lang === 'en' ? data.titleEn : data.titleKm)}</div>
+            <div style="font-family:var(--t-font-display);font-size:16px;line-height:1.75;margin-bottom:14px;">${escapeHtml(data.groomKm)} &amp; ${escapeHtml(data.brideKm)}</div>
+            <div class="inv-guest-box" style="margin-bottom:16px;">
+              <div class="inv-guest-label">${t.inviteTo}</div>
+              <div class="inv-guest-name">${escapeHtml(guestLabel)}</div>
+              ${seatsBadgeHtml}
+            </div>
+            <button type="button" class="env-wax-seal" style="margin:0 auto;">${escapeHtml(monogram)}</button>
+          </div>
+          <div class="env-hint-caption">🪷 ចុចលើត្រាមាសក្បាច់ខ្មែរ ដើម្បីបើកធៀប</div>
+        </div>`;
+    } else if (envStyle === 'envelope-botanical-wax') {
+      coverInnerHtml = `
+        <div class="inv-cover-photo-bg" style="background-image:url('${escapeHtml(coverBgImgUrl)}');"></div>
+        <div class="inv-cover-vignette"></div>
+        <div class="env-stage">
+          <div class="env-botanical-wrap js-open-invite">
+            <div class="inv-corner tl" style="color:#b88a44;">${window.INV_SVGS.corner}</div>
+            <div class="inv-corner tr" style="color:#b88a44;">${window.INV_SVGS.corner}</div>
+            <div style="font-family:var(--t-font-en);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#8c6a43;margin-bottom:6px;">${escapeHtml(data.titleEn)}</div>
+            <div style="font-family:var(--t-font-display);font-size:17px;color:#5a2e22;line-height:1.75;">${escapeHtml(data.groomKm)}<br/>&amp; ${escapeHtml(data.brideKm)}</div>
+            <div class="env-botanical-band">
+              <div style="font-size:10.5px;color:#7a5b3e;">${t.inviteTo}</div>
+              <div style="font-size:15.5px;font-weight:700;color:#2e1a12;">${escapeHtml(guestLabel)}</div>
+              ${seatsBadgeHtml}
+            </div>
+            <button type="button" class="env-wax-seal" style="margin:10px auto 0;">${escapeHtml(monogram)}</button>
+          </div>
+          <div class="env-hint-caption">🌿 ចុចលើត្រាមាស ដើម្បីបើកស្រោមក្រដាសកប្បាស</div>
+        </div>`;
+    } else if (envStyle === 'envelope-glass-luxury') {
+      coverInnerHtml = `
+        <div class="inv-cover-photo-bg" style="background-image:url('${escapeHtml(coverBgImgUrl)}');"></div>
+        <div class="inv-cover-vignette" style="background:rgba(10,12,20,0.32);"></div>
+        <div class="env-stage">
+          <div class="env-vellum-wrap js-open-invite">
+            <div class="env-vellum-thread"></div>
+            <div style="font-family:var(--t-font-en);font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:0.9;margin-bottom:8px;">✦ ${escapeHtml(data.titleEn)} ✦</div>
+            <div style="font-family:var(--t-font-display);font-size:18px;line-height:1.78;margin-bottom:14px;text-shadow:0 2px 10px rgba(0,0,0,0.45);">${escapeHtml(data.groomKm)}<br/>&amp; ${escapeHtml(data.brideKm)}</div>
+            <button type="button" class="env-wax-seal" style="margin:0 auto 14px;">${escapeHtml(monogram)}</button>
+            <div style="font-size:11px;opacity:0.9;">${t.inviteTo}</div>
+            <div style="font-size:16px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,0.4);">${escapeHtml(guestLabel)}</div>
+            ${seatsBadgeHtml}
+          </div>
+          <div class="env-hint-caption">🧊 ចុចលើស្រោមកញ្ចក់ Vellum ដើម្បីបើកធៀប</div>
+        </div>`;
     } else if (envStyle === 'khmer-ribbon-scroll') {
       coverInnerHtml = `
         <div class="inv-cover-photo-bg" style="background-image:url('${escapeHtml(coverBgImgUrl)}');"></div>
