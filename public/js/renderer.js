@@ -654,6 +654,92 @@
           </div>
           <button type="button" class="inv-open-btn js-open-invite">${t.openGateBtn}</button>
         </div>`;
+    } else if (envStyle === 'envelope-ribbon-cross') {
+      coverInnerHtml = `
+        <div class="inv-cover-photo-bg" style="background-image:url('${escapeHtml(coverBgImgUrl)}');"></div>
+        <div class="inv-cover-vignette"></div>
+        <div class="env-stage">
+          <div class="env-cross-wrap js-open-invite">
+            <div class="env-cross-ribbon-v"></div>
+            <div class="env-cross-ribbon-h"></div>
+            <div class="env-cross-meta">
+              <div style="font-family:var(--t-font-display);font-size:14px;">${escapeHtml(lang === 'en' ? data.titleEn : data.titleKm)}</div>
+              <div style="font-family:var(--t-font-en);font-style:italic;font-size:14px;opacity:0.9;">${escapeHtml(data.groomEn)} &amp; ${escapeHtml(data.brideEn)}</div>
+            </div>
+            <div class="env-cross-center">
+              <button type="button" class="env-wax-seal" aria-label="Open">${escapeHtml(monogram)}</button>
+            </div>
+            <div class="env-cross-meta">
+              <div style="font-size:10.5px;opacity:0.85;">${t.inviteTo}</div>
+              <div style="font-size:14.5px;font-weight:700;">${escapeHtml(guestLabel)}</div>
+              ${seatsBadgeHtml}
+            </div>
+          </div>
+          <div class="env-hint-caption">🎀 ចុចលើប៊ូមាសដើម្បីស្រាយខ្សែបូបើកធៀបការ</div>
+        </div>`;
+    } else if (envStyle === 'envelope-pocket-sleeve') {
+      coverInnerHtml = `
+        <div class="inv-cover-photo-bg" style="background-image:url('${escapeHtml(coverBgImgUrl)}');"></div>
+        <div class="inv-cover-vignette"></div>
+        <div class="env-stage">
+          <div class="env-pocket-wrap js-open-invite">
+            <div class="env-pocket-card">
+              <div style="font-family:var(--t-font-display);font-size:14px;margin-bottom:4px;">${escapeHtml(lang === 'en' ? data.titleEn : data.titleKm)}</div>
+              <div style="font-family:var(--t-font-display);font-size:15px;line-height:1.65;">${escapeHtml(data.groomKm)} &amp; ${escapeHtml(data.brideKm)}</div>
+              <div style="font-size:11px;opacity:0.75;margin-top:4px;">${escapeHtml(data.dateDisplayKm)}</div>
+            </div>
+            <div class="env-pocket-sleeve">
+              <div class="env-pocket-notch"></div>
+              <div style="width:52px;height:52px;color:var(--t-accent);margin-bottom:10px;">${eventEmblemSvg}</div>
+              <div style="font-size:10.5px;opacity:0.84;">${t.inviteTo}</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:12px;">${escapeHtml(guestLabel)}${seatsBadgeHtml}</div>
+              <span class="inv-open-btn" style="padding:8px 20px;font-size:12.5px;">🃏 ដកធៀបការឡើង</span>
+            </div>
+          </div>
+        </div>`;
+    } else if (envStyle === 'envelope-booklet-fold') {
+      coverInnerHtml = `
+        <div class="inv-cover-photo-bg" style="background-image:url('${escapeHtml(coverBgImgUrl)}');"></div>
+        <div class="inv-cover-vignette"></div>
+        <div class="env-stage">
+          <div class="env-book-wrap js-open-invite">
+            <div class="env-book-inside">
+              <div style="font-family:var(--t-font-display);font-size:15px;margin-bottom:6px;">${escapeHtml(data.titleKm)}</div>
+              <div style="font-size:12.5px;opacity:0.85;">${escapeHtml(guestLabel)}</div>
+            </div>
+            <div class="env-book-cover">
+              <div style="width:66px;height:66px;color:var(--t-accent);margin-bottom:12px;">${eventEmblemSvg}</div>
+              <div style="font-size:10.5px;letter-spacing:2px;text-transform:uppercase;opacity:0.85;margin-bottom:6px;">${escapeHtml(data.titleEn)}</div>
+              <div style="font-family:var(--t-font-display);font-size:16px;line-height:1.75;margin-bottom:14px;">${escapeHtml(data.groomKm)}<br/>&amp; ${escapeHtml(data.brideKm)}</div>
+              <div class="inv-guest-box" style="width:100%;margin-bottom:14px;">
+                <div class="inv-guest-label">${t.inviteTo}</div>
+                <div class="inv-guest-name">${escapeHtml(guestLabel)}</div>
+                ${seatsBadgeHtml}
+              </div>
+              <span class="inv-open-btn" style="padding:9px 22px;font-size:12.5px;">📖 បើកសៀវភៅធៀបការ</span>
+            </div>
+          </div>
+        </div>`;
+    } else if (envStyle === 'envelope-arch-window') {
+      coverInnerHtml = `
+        <div class="inv-cover-photo-bg" style="background-image:url('${escapeHtml(coverBgImgUrl)}');"></div>
+        <div class="inv-cover-vignette"></div>
+        <div class="env-stage">
+          <div class="env-window-wrap js-open-invite">
+            <div style="font-family:var(--t-font-display);font-size:14.5px;margin-bottom:12px;">${escapeHtml(lang === 'en' ? data.titleEn : data.titleKm)}</div>
+            <div class="env-window-cutout">
+              ${
+                preWeddingHeroImg
+                  ? `<img src="${escapeHtml(preWeddingHeroImg)}" alt="Couple Window" />`
+                  : `<div style="width:100%;height:100%;display:grid;place-items:center;padding:24px;color:var(--t-accent);">${eventEmblemSvg}</div>`
+              }
+            </div>
+            <div style="font-family:var(--t-font-display);font-size:15px;margin-bottom:8px;">${escapeHtml(data.groomKm)} &amp; ${escapeHtml(data.brideKm)}</div>
+            <div style="font-size:10.5px;opacity:0.84;">${t.inviteTo}</div>
+            <div style="font-size:14.5px;font-weight:700;margin-bottom:14px;">${escapeHtml(guestLabel)}${seatsBadgeHtml}</div>
+            <button type="button" class="inv-open-btn" style="padding:10px 24px;font-size:13px;">${t.openBtn}</button>
+          </div>
+        </div>`;
     } else if (envStyle === 'khmer-ribbon-scroll') {
       coverInnerHtml = `
         <div class="inv-cover-photo-bg" style="background-image:url('${escapeHtml(coverBgImgUrl)}');"></div>
