@@ -461,18 +461,28 @@ function sendInvitationHtmlWithOg(req, res, inv, guestName, seats) {
     : `${origin}${rawImg.startsWith('/') ? '' : '/'}${rawImg}`;
 
   const ogBlock = `
+  <meta name="description" content="${escapeHtmlAttr(ogDesc)}" />
+  <link rel="canonical" href="${escapeHtmlAttr(fullUrl)}" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="km_KH" />
   <meta property="og:site_name" content="${escapeHtmlAttr(siteName)}" />
   <meta property="og:title" content="${escapeHtmlAttr(ogTitle)}" />
   <meta property="og:description" content="${escapeHtmlAttr(ogDesc)}" />
   <meta property="og:image" content="${escapeHtmlAttr(ogImage)}" />
+  <meta property="og:image:secure_url" content="${escapeHtmlAttr(ogImage)}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${escapeHtmlAttr(ogTitle)}" />
   <meta property="og:url" content="${escapeHtmlAttr(fullUrl)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtmlAttr(ogTitle)}" />
   <meta name="twitter:description" content="${escapeHtmlAttr(ogDesc)}" />
   <meta name="twitter:image" content="${escapeHtmlAttr(ogImage)}" />`;
 
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtmlAttr(ogTitle)}</title>${ogBlock}`);
+  // Remove default homepage OG/Twitter/description tags so every platform reads ONLY the guest's personalized card
+  html = html
+    .replace(/\s*<meta\s+(?:name="(?:description|twitter:[^"]+)"|property="og:[^"]+")[^>]*>/gi, '')
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtmlAttr(ogTitle)}</title>${ogBlock}`);
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.send(html);
 }
