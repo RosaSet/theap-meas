@@ -1384,6 +1384,19 @@ button, input, textarea, select { font-family: inherit; }
 .device-frame.desktop .device-notch { display: none; }
 .device-frame.desktop .device-screen { width: 100%; height: 100%; }
 
+/* ================= GUEST-ONLY ISOLATION MODE (/i/* & /invite/*) ================= */
+html.guest-only-mode,
+html.guest-only-mode body {
+  background: #0b111e;
+}
+html.guest-only-mode #appHeader,
+html.guest-only-mode #galleryView,
+html.guest-only-mode #editorView,
+html.guest-only-mode .floating-tg-cta,
+html.guest-only-mode #guestFloatingBar {
+  display: none !important;
+}
+
 /* ================= GUEST OVERLAY (BUTTER-SMOOTH NATIVE SCROLL) ================= */
 .guest-overlay {
   position: fixed;

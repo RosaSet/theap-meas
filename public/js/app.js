@@ -992,6 +992,18 @@
     }
   }
 
+  function showGuestNotFound() {
+    guestViewOverlay.classList.remove('hidden');
+    guestViewOverlay.classList.add('native-scroll');
+    guestFloatingBar.classList.add('hidden');
+    guestViewMount.innerHTML = `
+      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;color:#fcecc4;background:#0a1324;">
+        <div style="font-size:44px;margin-bottom:12px;">💌</div>
+        <h2 style="font-family:var(--font-moul);font-size:18px;margin:0 0 8px;">មិនអាចរកឃើញធៀបការនេះទេ</h2>
+        <p style="font-size:13.5px;opacity:0.8;max-width:340px;margin:0;">សូមពិនិត្យមើលតំណភ្ជាប់ Link ម្តងទៀត ឬទាក់ទងម្ចាស់កម្មវិធី។</p>
+      </div>`;
+  }
+
   async function checkIncomingSharedLink() {
     // 1. Short link: /i/<code>
     const shortMatch = window.location.pathname.match(/^\/i\/([a-zA-Z0-9_-]+)/);
@@ -999,17 +1011,19 @@
       const code = shortMatch[1];
       try {
         const res = await fetch(`/api/shortlinks/${encodeURIComponent(code)}`);
-        if (!res.ok) return false;
-        const json = await res.json();
-        if (json.invitation) {
-          const inv = Object.assign(cloneDefault(), json.invitation);
-          if (json.guestName) inv.guestName = json.guestName;
-          if (json.seats) inv.invitedSeats = Number(json.seats) || 0;
-          openGuestOverlay(inv, true);
-          return true;
+        if (res.ok) {
+          const json = await res.json();
+          if (json.invitation) {
+            const inv = Object.assign(cloneDefault(), json.invitation);
+            if (json.guestName) inv.guestName = json.guestName;
+            if (json.seats) inv.invitedSeats = Number(json.seats) || 0;
+            openGuestOverlay(inv, true);
+            return true;
+          }
         }
       } catch (e) {}
-      return false;
+      showGuestNotFound();
+      return true;
     }
 
     // 2. Classic link: /invite/<id>?guest=...&seats=...
@@ -1018,18 +1032,20 @@
     const id = match[1];
     try {
       const res = await fetch(`/api/invitations/${encodeURIComponent(id)}`);
-      if (!res.ok) return false;
-      const json = await res.json();
-      if (json.invitation) {
-        const inv = Object.assign(cloneDefault(), json.invitation);
-        const params = new URLSearchParams(window.location.search);
-        if (params.get('guest')) inv.guestName = params.get('guest');
-        if (params.get('seats')) inv.invitedSeats = Number(params.get('seats')) || 0;
-        openGuestOverlay(inv, true);
-        return true;
+      if (res.ok) {
+        const json = await res.json();
+        if (json.invitation) {
+          const inv = Object.assign(cloneDefault(), json.invitation);
+          const params = new URLSearchParams(window.location.search);
+          if (params.get('guest')) inv.guestName = params.get('guest');
+          if (params.get('seats')) inv.invitedSeats = Number(params.get('seats')) || 0;
+          openGuestOverlay(inv, true);
+          return true;
+        }
       }
     } catch (e) {}
-    return false;
+    showGuestNotFound();
+    return true;
   }
 
   /* ================= EVENT WIRING ================= */
