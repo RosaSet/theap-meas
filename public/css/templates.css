@@ -283,6 +283,27 @@
   align-items: center;
 }
 
+.inv-poster-section.icon-hero-mode {
+  min-height: 460px;
+  justify-content: center;
+  padding: 54px 20px 42px;
+}
+
+.inv-event-emblem {
+  width: 124px;
+  height: 124px;
+  margin: 4px auto 18px;
+  color: var(--t-accent);
+  filter: drop-shadow(0 8px 24px rgba(212, 166, 74, 0.35));
+  animation: floatGentle 4.2s ease-in-out infinite;
+}
+
+.inv-event-emblem svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .inv-poster-subtitle {
   font-family: var(--t-font-en);
   font-size: 11.5px;

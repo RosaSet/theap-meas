@@ -326,19 +326,32 @@
       data.day2Schedule
     );
 
-    const photos = data.galleryPhotos || [];
+    const isWedding = evtType === 'wedding';
+    const isHousewarming = evtType === 'housewarming';
+    const isEngagement = evtType === 'engagement';
+
+    // Filter out default wedding portrait for Housewarming & Engagement
+    const userGalleryPhotos = (data.galleryPhotos || []).filter(
+      (src) => isWedding || src !== '/images/couple-portrait.jpg'
+    );
+    const userCoverPhoto =
+      data.coverPhoto && (isWedding || data.coverPhoto !== '/images/couple-portrait.jpg')
+        ? data.coverPhoto
+        : '';
+
+    const photos = isHousewarming ? [] : userGalleryPhotos;
     const gallerySectionHtml =
       photos.length > 0
         ? `
         <div class="inv-divider">✦</div>
         <section class="inv-section">
-          <h3 class="inv-section-heading">កម្រងរូបថត Pre-Wedding</h3>
-          <p class="inv-section-sub">Our Pre-Wedding Memories (${photos.length} សន្លឹក — ចុចដើម្បីពង្រីក)</p>
+          <h3 class="inv-section-heading">${isEngagement ? (lang === 'en' ? 'Engagement Moments' : 'កម្រងរូបភាពអនុស្សាវរីយ៍') : t.galleryTitle}</h3>
+          <p class="inv-section-sub">Our Memories (${photos.length} សន្លឹក — ចុចដើម្បីពង្រីក)</p>
           ${
             data.slideshowEnabled
               ? `
             <div class="inv-slideshow js-slideshow-box" data-idx="0">
-              <img class="js-slideshow-img" src="${escapeHtml(photos[0])}" alt="Pre-Wedding Slideshow" />
+              <img class="js-slideshow-img" src="${escapeHtml(photos[0])}" alt="Gallery Slideshow" />
               <span class="inv-slideshow-badge js-slideshow-badge">1 / ${photos.length}</span>
             </div>`
               : ''
@@ -347,7 +360,7 @@
             ${photos
               .map(
                 (src, idx) =>
-                  `<div class="inv-gallery-item js-gallery-open" data-idx="${idx}"><img src="${escapeHtml(src)}" alt="Pre-wedding photo ${idx + 1}" /></div>`
+                  `<div class="inv-gallery-item js-gallery-open" data-idx="${idx}"><img src="${escapeHtml(src)}" alt="Photo ${idx + 1}" /></div>`
               )
               .join('')}
           </div>
@@ -398,11 +411,16 @@
       )
       .join('');
 
-    const preWeddingHeroImg =
-      (data.galleryPhotos && data.galleryPhotos[0]) ||
-      data.coverPhoto ||
-      '/images/couple-portrait.jpg';
-    const coverBgImgUrl = data.customBgPhoto || preWeddingHeroImg;
+    const preWeddingHeroImg = isWedding
+      ? (userGalleryPhotos[0] || userCoverPhoto || '/images/couple-portrait.jpg')
+      : (userCoverPhoto || userGalleryPhotos[0] || '');
+    const useIconHero = !isWedding && !preWeddingHeroImg;
+    const eventEmblemSvg = isHousewarming
+      ? window.INV_SVGS.houseEmblem
+      : isEngagement
+        ? window.INV_SVGS.engagementEmblem
+        : window.INV_SVGS.emblem;
+    const coverBgImgUrl = data.customBgPhoto || preWeddingHeroImg || bgUrl;
 
     // Auto Monogram (e.g. "S & C") for Wax Seal
     const gInit = ((data.groomEn || 'S').trim()[0] || 'S').toUpperCase();
@@ -450,10 +468,10 @@
       </section>`
       : '';
 
-    // Love Story HTML
+    // Love Story HTML (only for Wedding / Engagement, not Housewarming)
     const storyItems = data.loveStory || [];
     const loveStoryHtml =
-      data.loveStoryEnabled && storyItems.length > 0
+      !isHousewarming && data.loveStoryEnabled && storyItems.length > 0
         ? `
         <div class="inv-divider">✦</div>
         <section class="inv-section inv-reveal">
@@ -604,15 +622,20 @@
         ${showCover ? `<div class="inv-cover-screen js-cover-screen">${coverInnerHtml}</div>` : ''}
 
         <div class="inv-body">
-          <!-- STEP 1: FULL-BLEED CINEMATIC PRE-WEDDING POSTER (NO ARCHED FRAME) -->
-          <section class="inv-poster-section">
-            <div class="inv-poster-bg-img" style="background-image:url('${escapeHtml(preWeddingHeroImg)}');"></div>
-            <div class="inv-poster-bg-fade"></div>
+          <!-- STEP 1: OPENING POSTER (PHOTO FOR WEDDING, BESPOKE HOUSE/RINGS ICON FOR HOUSEWARMING & ENGAGEMENT) -->
+          <section class="inv-poster-section ${useIconHero ? 'icon-hero-mode' : ''}">
+            ${
+              preWeddingHeroImg
+                ? `<div class="inv-poster-bg-img" style="background-image:url('${escapeHtml(preWeddingHeroImg)}');"></div>
+                   <div class="inv-poster-bg-fade"></div>`
+                : ''
+            }
             <div class="inv-corner tl">${window.INV_SVGS.corner}</div>
             <div class="inv-corner tr">${window.INV_SVGS.corner}</div>
 
             <div class="inv-poster-inner">
               <div class="inv-poster-subtitle">✦ ${escapeHtml(data.titleEn)} ✦</div>
+              ${useIconHero ? `<div class="inv-event-emblem">${eventEmblemSvg}</div>` : ''}
               <h2 class="inv-poster-names-km">
                 ${escapeHtml(data.groomKm)}
                 <span class="inv-poster-amp">&amp;</span>

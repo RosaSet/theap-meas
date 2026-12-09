@@ -823,6 +823,26 @@ window.INV_SVGS = {
     <circle cx="24" cy="28" r="1.8" fill="currentColor"/>
     <circle cx="156" cy="28" r="1.8" fill="currentColor"/>
   </svg>`,
+  houseEmblem: `<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="60" cy="60" r="54" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 4" stroke-opacity="0.75"/>
+    <circle cx="60" cy="60" r="47" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity="0.08"/>
+    <path d="M26 59L60 30L94 59" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M35 54V86H85V54" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity="0.1"/>
+    <path d="M52 86V67C52 63.5 55.5 61 60 61C64.5 61 68 63.5 68 67V86" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.18"/>
+    <path d="M60 20L64 27L60 31L56 27L60 20Z" fill="currentColor"/>
+    <circle cx="43" cy="67" r="3" stroke="currentColor" stroke-width="1.6"/>
+    <circle cx="77" cy="67" r="3" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M22 86H98" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>`,
+  engagementEmblem: `<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="60" cy="60" r="54" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 4" stroke-opacity="0.75"/>
+    <circle cx="60" cy="60" r="47" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity="0.08"/>
+    <circle cx="48" cy="68" r="19" stroke="currentColor" stroke-width="2.8" fill="currentColor" fill-opacity="0.07"/>
+    <circle cx="72" cy="68" r="19" stroke="currentColor" stroke-width="2.8" fill="currentColor" fill-opacity="0.07"/>
+    <path d="M48 33L56 44L48 51L40 44L48 33Z" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.25"/>
+    <path d="M72 37L78 45L72 50L66 45L72 37Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.2"/>
+    <path d="M60 22L62.5 28L60 32L57.5 28L60 22Z" fill="currentColor"/>
+  </svg>`,
   sampleQr: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
     <rect width="120" height="120" rx="8" fill="#ffffff"/>
     <rect x="10" y="10" width="30" height="30" rx="4" fill="none" stroke="#111" stroke-width="5"/>

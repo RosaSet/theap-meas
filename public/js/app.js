@@ -176,6 +176,13 @@
       state.day2Title = preset.day2Title;
       state.day2Schedule = JSON.parse(JSON.stringify(preset.day2Schedule));
     }
+    if (evt !== 'wedding') {
+      if (state.coverPhoto === '/images/couple-portrait.jpg') state.coverPhoto = '';
+      state.galleryPhotos = (state.galleryPhotos || []).filter((p) => p !== '/images/couple-portrait.jpg');
+    } else {
+      if (!state.coverPhoto) state.coverPhoto = '/images/couple-portrait.jpg';
+      if (!state.galleryPhotos || state.galleryPhotos.length === 0) state.galleryPhotos = ['/images/couple-portrait.jpg'];
+    }
     saveState();
   }
 
@@ -191,14 +198,26 @@
     const kicker = kickerMap[activeEventTab] || 'The Wedding Of';
 
     templateGrid.innerHTML = filtered
-      .map(
-        (tpl) => `
+      .map((tpl) => {
+        const evt = tpl.eventType || 'wedding';
+        const isWeddingCard = evt === 'wedding';
+        const iconSvg =
+          evt === 'housewarming'
+            ? window.INV_SVGS.houseEmblem
+            : window.INV_SVGS.engagementEmblem;
+
+        const cardVisualHtml = isWeddingCard
+          ? `<div style="position:absolute;inset:0;background-image:url('${state.coverPhoto || '/images/couple-portrait.jpg'}');background-size:cover;background-position:center 20%;opacity:0.28;"></div>`
+          : `<div style="width:74px;height:74px;margin:0 auto 10px;color:${tpl.miniBorder};">${iconSvg}</div>`;
+
+        return `
       <article class="template-card">
         <div class="template-thumb" style="background:${tpl.thumbBg};">
           <span class="template-badge">${tpl.categoryLabel}</span>
-          <div class="template-mini-card" style="background:${tpl.miniBg}; color:${tpl.miniColor}; border:1.5px solid ${tpl.miniBorder}; justify-content:flex-end; padding-bottom:16px;">
-            <div style="position:absolute;inset:0;background-image:url('${state.coverPhoto || '/images/couple-portrait.jpg'}');background-size:cover;background-position:center 20%;opacity:0.28;"></div>
+          <div class="template-mini-card" style="background:${tpl.miniBg}; color:${tpl.miniColor}; border:1.5px solid ${tpl.miniBorder}; justify-content:${isWeddingCard ? 'flex-end' : 'center'}; padding-bottom:16px;">
+            ${isWeddingCard ? cardVisualHtml : ''}
             <div style="position:relative;z-index:2;">
+              ${!isWeddingCard ? cardVisualHtml : ''}
               <div style="font-size:8.5px;letter-spacing:2px;text-transform:uppercase;opacity:0.88;margin-bottom:5px;">${kicker}</div>
               <div style="font-family:var(--font-moul);font-size:13px;line-height:1.78;margin-bottom:4px;">${state.groomKm}<br/>&amp; ${state.brideKm}</div>
               <div style="width:40px;height:1px;background:${tpl.miniBorder};margin:6px auto;"></div>
@@ -216,8 +235,8 @@
           </div>
         </div>
       </article>
-    `
-      )
+    `;
+      })
       .join('');
 
     templateGrid.querySelectorAll('.js-use-tpl').forEach((btn) => {
